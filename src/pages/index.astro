@@ -67,6 +67,18 @@ import SideMenu from "@/components/SideMenu.astro";
 		</div>
 
 		<div
+			id="hero-text"
+			class="absolute left-0 w-full text-center z-20 top-[45%] text-white font-bold tracking-[0.2em] uppercase opacity-0 pointer-events-none mix-blend-difference"
+		>
+			<h1 class="md:text-6xl flex flex-col gap-2">
+				<h1 class="text-6xl md:text-9xl font-shuriken text-pink-500">
+					Tanuki
+				</h1>
+				<h2 class="text-4xl md:text-6xl">Tattoo Studio</h2>
+			</h1>
+		</div>
+
+		<div
 			class="absolute inset-0 flex flex-col justify-end h-full p-8 md:p-16 w-full z-20 pointer-events-none mix-blend-difference text-white"
 		>
 			<footer class="pointer-events-auto">
@@ -119,7 +131,13 @@ import SideMenu from "@/components/SideMenu.astro";
 			0,
 		)
 		// Fade out hero content slightly before unpinning to transition to content
-		.to("#hero-key", { opacity: 0.2, duration: 0.5 }, 0.8);
+		.to("#hero-key", { opacity: 0.2, duration: 0.5 }, 0.8)
+		.fromTo(
+			"#hero-text",
+			{ y: 20, autoAlpha: 0 },
+			{ y: 0, autoAlpha: 1, duration: 0.5 },
+			">-0.2",
+		);
 	// Logo Animation
 	gsap.to("#header-logo", {
 		scrollTrigger: {
