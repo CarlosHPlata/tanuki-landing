@@ -1,0 +1,115 @@
+---
+
+---
+
+<aside id="side-menu" class="fixed inset-0 z-50 pointer-events-none">
+    <!-- Overlay Backdrop -->
+    <div
+        id="menu-backdrop"
+        class="absolute inset-0 bg-black/60 opacity-0 transition-opacity duration-500 pointer-events-auto cursor-pointer"
+        style="display: none;"
+    >
+    </div>
+
+    <!-- Menu Panel -->
+    <div
+        id="menu-panel"
+        class="absolute top-0 right-0 h-full w-full md:w-1/3 bg-zinc-950 border-l border-zinc-800 transform translate-x-full transition-transform duration-500 ease-in-out pointer-events-auto flex flex-col justify-center items-center shadow-2xl"
+    >
+        <!-- Close Button -->
+        <button
+            id="close-menu"
+            class="absolute top-8 right-8 text-white hover:text-pink-500 transition-colors"
+        >
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="size-8"
+            >
+                <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M6 18 18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+
+        <!-- Navigation Links -->
+        <nav class="flex flex-col space-y-8 text-center">
+            <a
+                href="#who-we-are"
+                class="menu-link text-3xl md:text-5xl font-sans font-bold text-transparent bg-clip-text bg-gradient-to-br from-white to-zinc-500 hover:to-pink-500 transition-all"
+            >
+                WHO WE ARE
+            </a>
+            <a
+                href="#where-are-we"
+                class="menu-link text-3xl md:text-5xl font-sans font-bold text-transparent bg-clip-text bg-gradient-to-br from-white to-zinc-500 hover:to-pink-500 transition-all"
+            >
+                LOCATION
+            </a>
+            <a
+                href="#portfolio"
+                class="menu-link text-3xl md:text-5xl font-sans font-bold text-transparent bg-clip-text bg-gradient-to-br from-white to-zinc-500 hover:to-pink-500 transition-all"
+            >
+                PORTFOLIO
+            </a>
+            <a
+                href="#contact"
+                class="menu-link text-3xl md:text-5xl font-sans font-bold text-transparent bg-clip-text bg-gradient-to-br from-white to-zinc-500 hover:to-pink-500 transition-all"
+            >
+                CONTACT
+            </a>
+        </nav>
+    </div>
+</aside>
+
+<script>
+    const sideMenu = document.getElementById("side-menu");
+    const menuBackdrop = document.getElementById("menu-backdrop");
+    const menuPanel = document.getElementById("menu-panel");
+    const closeBtn = document.getElementById("close-menu");
+    const links = document.querySelectorAll(".menu-link");
+
+    function openMenu() {
+        if (!sideMenu || !menuBackdrop || !menuPanel) return;
+        sideMenu.classList.remove("pointer-events-none");
+        menuBackdrop.style.display = "block";
+
+        // Small timeout to allow display:block to apply before opacity transition
+        setTimeout(() => {
+            menuBackdrop.classList.remove("opacity-0");
+            menuPanel.classList.remove("translate-x-full");
+        }, 10);
+    }
+
+    function closeMenu() {
+        if (!sideMenu || !menuBackdrop || !menuPanel) return;
+        menuBackdrop.classList.add("opacity-0");
+        menuPanel.classList.add("translate-x-full");
+
+        setTimeout(() => {
+            menuBackdrop.style.display = "none";
+            sideMenu.classList.add("pointer-events-none");
+        }, 500); // Match transition duration
+    }
+
+    // Listen for custom event from index.astro
+    document.addEventListener("menu-open", openMenu);
+
+    // Close handlers
+    closeBtn?.addEventListener("click", closeMenu);
+    menuBackdrop?.addEventListener("click", closeMenu);
+
+    // Links close menu and scroll
+    links.forEach((link) => {
+        link.addEventListener("click", (e) => {
+            closeMenu();
+            // Smooth scroll is handled by CSS html { scroll-behavior: smooth } usually,
+            // but we can enforce it here if needed.
+            // For now, allow default anchor behavior but close menu.
+        });
+    });
+</script>
