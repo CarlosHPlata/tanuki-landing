@@ -1,0 +1,58 @@
+---
+const images = [
+    {
+        src: "https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&q=80&w=600",
+        alt: "Tattoo Work 1",
+    },
+    {
+        src: "https://images.unsplash.com/photo-1560707303-4e98035872dc?auto=format&fit=crop&q=80&w=600",
+        alt: "Tattoo Work 2",
+    },
+    {
+        src: "https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?auto=format&fit=crop&q=80&w=600",
+        alt: "Tattoo Work 3",
+    },
+    {
+        src: "https://images.unsplash.com/photo-1590246130796-54563a561171?auto=format&fit=crop&q=80&w=600",
+        alt: "Tattoo Work 4",
+    },
+    {
+        src: "https://images.unsplash.com/photo-1568515045055-d93051055384?auto=format&fit=crop&q=80&w=600",
+        alt: "Tattoo Work 5",
+    },
+    {
+        src: "https://images.unsplash.com/photo-1582738411706-bfc8e691d1c2?auto=format&fit=crop&q=80&w=600",
+        alt: "Tattoo Work 6",
+    },
+];
+---
+
+<section class="py-24 px-4 w-full bg-black text-white" id="portfolio">
+    <div class="max-w-7xl mx-auto space-y-12">
+        <h2
+            class="text-4xl md:text-6xl font-sans font-bold tracking-tight text-center"
+        >
+            SELECTED <span class="text-zinc-500">WORKS</span>
+        </h2>
+
+        <div class="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
+            {
+                images.map((img) => (
+                    <div class="relative break-inside-avoid rounded-xl overflow-hidden group cursor-pointer">
+                        <img
+                            src={img.src}
+                            alt={img.alt}
+                            class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-110"
+                            loading="lazy"
+                        />
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <span class="text-white font-sans font-bold tracking-widest border border-white px-4 py-2 uppercase">
+                                View
+                            </span>
+                        </div>
+                    </div>
+                ))
+            }
+        </div>
+    </div>
+</section>
