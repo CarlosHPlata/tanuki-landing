@@ -13,9 +13,13 @@ import KeepScrolling from "@/assets/keep-scrolling.svg";
 	</head>
 	<body>
 		<slot />
-		<KeepScrolling
-			class="fixed bottom-4 right-0 left-0 mx-auto text-pink-300 drop-shadow-2xl animate-bounce-pulse"
-		/>
+		<button
+			id="keep-scrolling"
+			class="fixed bottom-4 right-0 left-0 mx-auto text-pink-300 drop-shadow-2xl animate-bounce-pulse cursor-pointer group pointer-events-auto z-50 transition-colors hover:text-pink-400"
+			aria-label="Scroll down"
+		>
+			<KeepScrolling class="size-8 mx-auto" />
+		</button>
 	</body>
 </html>
 
@@ -98,3 +102,32 @@ import KeepScrolling from "@/assets/keep-scrolling.svg";
 		font-display: swap;
 	}
 </style>
+
+<script>
+	const keepScrolling = document.getElementById("keep-scrolling");
+	const sectionSelectors = [
+		"#hero-wrapper",
+		"#who-we-are",
+		"#where-are-we",
+		"#portfolio",
+		"#contact",
+	];
+
+	keepScrolling?.addEventListener("click", () => {
+		const nextSection = sectionSelectors
+			.map((selector) => document.querySelector(selector))
+			.find((el) => {
+				if (!el) return false;
+				const rect = el.getBoundingClientRect();
+				// Find the first section whose top is more than 10px below the viewport top
+				return rect.top > 10;
+			});
+
+		if (nextSection) {
+			nextSection.scrollIntoView({
+				behavior: "smooth",
+				block: "start",
+			});
+		}
+	});
+</script>
