@@ -8,6 +8,9 @@ import KeepScrolling from "@/assets/keep-scrolling.svg";
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700;900&display=swap&text=%E7%8B%B8%E5%88%BA%E9%9D%92%E6%B0%B8%E9%81%A0%E7%A7%81%E3%81%9F%E3%81%A1%E6%B5%81%E6%B4%BE%E5%A2%A8%E5%85%89%E4%BD%9C%E5%93%81%E6%B5%81%E3%82%8C%E5%9C%B0%E5%9B%B3%E4%BA%88%E7%B4%84%E9%AF%89%E8%88%AC%E7%89%A1%E6%B3%A2%E8%9B%87%E9%B6%B4%E9%AC%BC" />
 		<meta name="generator" content={Astro.generator} />
 		<title>Tanuki Tattoo - La Nucia</title>
 	</head>
@@ -15,7 +18,7 @@ import KeepScrolling from "@/assets/keep-scrolling.svg";
 		<slot />
 		<button
 			id="keep-scrolling"
-			class="fixed bottom-4 right-0 left-0 mx-auto text-pink-300 drop-shadow-2xl animate-bounce-pulse cursor-pointer group pointer-events-auto z-50 transition-colors hover:text-pink-400"
+			class="fixed bottom-5 right-0 left-0 mx-auto size-11 flex items-center justify-center text-accent drop-shadow-2xl animate-bounce-pulse cursor-pointer group pointer-events-auto z-50 transition-colors hover:text-ember"
 			aria-label="Scroll down"
 		>
 			<KeepScrolling class="size-8 mx-auto" />
@@ -30,6 +33,17 @@ import KeepScrolling from "@/assets/keep-scrolling.svg";
 		--font-sans: "GTA", system-ui, sans-serif;
 		--font-narrow: "GTANarrow", system-ui, sans-serif;
 		--font-shuriken: "shuriken", system-ui, sans-serif;
+		--font-jp: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+
+		--color-ink: #0b0a0c;
+		--color-panel: #141215;
+		--color-paper: #f3ece1;
+		--color-muted: #a39a92;
+		--color-line: #2a2528;
+		--color-line-strong: #3a3336;
+		--color-accent: #ff2d87;
+		--color-ember: #ff4a2e;
+		--color-gold: #ffb547;
 
 		--animate-bounce-pulse: bounce-pulse 2s ease-in-out infinite;
 	}
@@ -54,12 +68,112 @@ import KeepScrolling from "@/assets/keep-scrolling.svg";
 
 	html,
 	body {
-		background: #111;
-		color: #fff;
+		background: var(--color-ink);
+		color: var(--color-paper);
 		overflow-x: hidden;
 		margin: 0;
 		width: 100%;
 		scroll-behavior: smooth;
+	}
+
+	/* Tanuki "Vice City" treatment: shared surfaces and text effects */
+	@layer components {
+	.ph {
+		background-color: var(--color-panel);
+		background-image: repeating-linear-gradient(
+			135deg,
+			rgb(243 236 225 / 0.03) 0 2px,
+			transparent 2px 14px
+		);
+	}
+	.sunset-text {
+		background: linear-gradient(
+			180deg,
+			var(--color-accent) 0%,
+			var(--color-ember) 55%,
+			var(--color-gold) 100%
+		);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+	.sunset-bg {
+		background: linear-gradient(
+			180deg,
+			var(--color-accent) 0%,
+			var(--color-ember) 55%,
+			var(--color-gold) 100%
+		);
+	}
+	.kanji-outline {
+		-webkit-text-stroke: 1px rgb(255 74 46 / 0.35);
+		color: transparent;
+	}
+	.eyebrow {
+		font-size: 14px;
+		letter-spacing: 0.3em;
+		text-transform: uppercase;
+		color: var(--color-ember);
+	}
+	.section-title {
+		margin: 0;
+		font-weight: 700;
+		font-size: clamp(48px, 6vw, 88px);
+		line-height: 0.95;
+		letter-spacing: -0.02em;
+		text-transform: uppercase;
+		text-wrap: balance;
+	}
+	.btn-paper {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 999px;
+		background: var(--color-paper);
+		color: var(--color-ink);
+		font-weight: 700;
+		text-transform: uppercase;
+		transition:
+			background-color 0.3s,
+			color 0.3s,
+			box-shadow 0.3s;
+	}
+	.btn-paper:hover {
+		background: var(--color-accent);
+		color: var(--color-ink);
+		box-shadow: 0 0 32px rgb(255 45 135 / 0.45);
+	}
+	.field {
+		width: 100%;
+		min-height: 52px;
+		background: var(--color-ink);
+		border: 1px solid var(--color-line-strong);
+		border-radius: 4px;
+		padding: 12px 16px;
+		color: var(--color-paper);
+		font: inherit;
+		font-size: 16px;
+		transition:
+			border-color 0.2s,
+			box-shadow 0.2s;
+	}
+	.field:focus {
+		outline: none;
+		border-color: var(--color-accent);
+		box-shadow: 0 0 0 1px var(--color-accent);
+	}
+	.field-label {
+		font-size: 13px;
+		font-weight: 600;
+		color: var(--color-muted);
+		text-transform: uppercase;
+		letter-spacing: 0.12em;
+	}
+	a:focus-visible,
+	button:focus-visible {
+		outline: 2px solid var(--color-accent);
+		outline-offset: 4px;
+	}
 	}
 
 	@font-face {
@@ -107,10 +221,15 @@ import KeepScrolling from "@/assets/keep-scrolling.svg";
 	const keepScrolling = document.getElementById("keep-scrolling");
 	const sectionSelectors = [
 		"#hero-wrapper",
+		"#intro",
 		"#who-we-are",
-		"#where-are-we",
+		"#styles",
 		"#portfolio",
+		"#process",
+		"#flash",
+		"#where-are-we",
 		"#contact",
+		"#outro",
 	];
 
 	keepScrolling?.addEventListener("click", () => {

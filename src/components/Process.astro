@@ -1,0 +1,33 @@
+---
+const steps = [
+    { number: "01", title: "Consult", text: "Send your idea, placement and references. We reply within [RESPONSE TIME] to talk size, style and budget." },
+    { number: "02", title: "Design", text: "Your artist draws an original piece for your body. A [DEPOSIT] deposit locks in your date." },
+    { number: "03", title: "Session", text: "Stencil, final tweaks, then ink. Large work is split across sessions so you heal between them." },
+    { number: "04", title: "Heal", text: "You leave with aftercare instructions and a free touch-up check at [TOUCH-UP WINDOW]." },
+];
+---
+
+<section id="process" class="bg-panel border-t border-line px-[clamp(20px,5vw,64px)] py-[clamp(80px,9vw,144px)]">
+    <div class="max-w-7xl mx-auto flex flex-col gap-14">
+        <div class="flex flex-col gap-4">
+            <span class="eyebrow">04 · 流れ · Process</span>
+            <h2 class="section-title">From idea<br />to <span class="sunset-text">skin</span></h2>
+        </div>
+        <ol
+            id="process-steps"
+            class="list-none m-0 p-0 grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-px bg-line border border-line"
+        >
+            {
+                steps.map((s) => (
+                    <li class="process-step bg-panel pt-8 px-7 pb-10 flex flex-col gap-4">
+                        <span aria-hidden="true" class="text-7xl font-bold leading-none text-transparent [-webkit-text-stroke:1px_var(--color-ember)]">
+                            {s.number}
+                        </span>
+                        <h3 class="m-0 text-2xl font-bold uppercase tracking-[0.04em]">{s.title}</h3>
+                        <p class="m-0 text-base leading-relaxed text-muted">{s.text}</p>
+                    </li>
+                ))
+            }
+        </ol>
+    </div>
+</section>

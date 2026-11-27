@@ -1,96 +1,70 @@
 ---
-
+const styleOptions = ["Irezumi", "Blackwork", "Neo-trad / colour", "Flash piece", "Not sure yet"];
+const sizeOptions = ["Small · under 8 cm", "Medium · palm-sized", "Large · half sleeve +", "Full sleeve / back"];
 ---
 
-<section
-    class="relative py-24 px-6 md:px-12 w-full bg-zinc-950 text-white"
-    id="contact"
->
-    <div class="max-w-4xl mx-auto space-y-12">
-        <div class="text-center space-y-4">
-            <h2
-                class="text-4xl md:text-6xl font-sans font-bold tracking-tight uppercase"
-            >
-                Start Your <span
-                    class="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-purple-600"
-                    >Journey</span
-                >
-            </h2>
-            <p class="text-zinc-500">Ready to commit? Send us a message.</p>
+<section id="contact" class="bg-panel border-t border-line px-[clamp(20px,5vw,64px)] py-[clamp(80px,9vw,144px)]">
+    <div class="max-w-7xl mx-auto flex flex-wrap gap-[clamp(40px,6vw,96px)]">
+        <div class="flex-[1_1_340px] min-w-0 flex flex-col gap-7">
+            <span class="eyebrow">07 · 予約 · Booking</span>
+            <h2 class="section-title">Start your<br /><span class="sunset-text">journey</span></h2>
+            <p class="m-0 text-lg leading-relaxed text-muted max-w-[40ch]">
+                Tell us what you're after. The more detail and references, the better the first sketch.
+            </p>
+            <div class="flex flex-col gap-2.5 text-base text-muted pt-6 border-t border-line">
+                <a href="mailto:info@tanukitattoo.com" class="hover:text-accent transition-colors">info@tanukitattoo.com</a>
+                <a href="tel:+34123456789" class="hover:text-accent transition-colors">+34 123 456 789</a>
+            </div>
         </div>
 
-        <form class="space-y-6">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="space-y-2">
-                    <label
-                        for="name"
-                        class="text-sm font-semibold text-zinc-400 uppercase tracking-wider"
-                        >Name</label
-                    >
-                    <input
-                        type="text"
-                        id="name"
-                        class="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-pink-500 focus:ring-1 focus:ring-pink-500 transition-all"
-                        placeholder="Your Name"
-                    />
+        <form class="flex-[1.4_1_460px] min-w-0 flex flex-col gap-5">
+            <div class="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-5">
+                <div class="flex flex-col gap-2">
+                    <label for="name" class="field-label">Name</label>
+                    <input id="name" name="name" type="text" autocomplete="name" class="field" placeholder="Your name" />
                 </div>
-                <div class="space-y-2">
-                    <label
-                        for="email"
-                        class="text-sm font-semibold text-zinc-400 uppercase tracking-wider"
-                        >Email</label
-                    >
-                    <input
-                        type="email"
-                        id="email"
-                        class="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-pink-500 focus:ring-1 focus:ring-pink-500 transition-all"
-                        placeholder="your@email.com"
-                    />
+                <div class="flex flex-col gap-2">
+                    <label for="email" class="field-label">Email</label>
+                    <input id="email" name="email" type="email" autocomplete="email" class="field" placeholder="you@email.com" />
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label for="style" class="field-label">Style</label>
+                    <select id="style" name="style" class="field">
+                        {styleOptions.map((o) => <option>{o}</option>)}
+                    </select>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label for="size" class="field-label">Size</label>
+                    <select id="size" name="size" class="field">
+                        {sizeOptions.map((o) => <option>{o}</option>)}
+                    </select>
                 </div>
             </div>
-
-            <div class="space-y-2">
-                <label
-                    for="idea"
-                    class="text-sm font-semibold text-zinc-400 uppercase tracking-wider"
-                    >Your Idea</label
-                >
-                <textarea
-                    id="idea"
-                    rows="4"
-                    class="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-pink-500 focus:ring-1 focus:ring-pink-500 transition-all"
-                    placeholder="Tell us about what you want to get..."
-                ></textarea>
+            <div class="flex flex-col gap-2">
+                <label for="placement" class="field-label">Placement</label>
+                <input id="placement" name="placement" type="text" class="field" placeholder="e.g. left forearm, outer" />
             </div>
-
-            <div class="pt-4 flex justify-center">
-                <button
-                    type="button"
-                    class="bg-white text-black px-8 py-3 rounded-full font-bold uppercase tracking-widest hover:bg-pink-500 hover:text-white hover:shadow-[0_0_20px_rgba(236,72,153,0.5)] transition-all duration-300"
-                >
-                    Send Request
+            <div class="flex flex-col gap-2">
+                <label for="idea" class="field-label">Your idea</label>
+                <textarea id="idea" name="idea" rows="5" class="field resize-y" placeholder="The story, the mood, anything that must be in it…"></textarea>
+            </div>
+            <div class="flex flex-col gap-2">
+                <label for="refs" class="field-label">References (optional)</label>
+                <input
+                    id="refs"
+                    name="refs"
+                    type="file"
+                    multiple
+                    accept="image/*"
+                    class="w-full py-[18px] px-4 border border-dashed border-line-strong rounded text-muted text-[15px] bg-ink"
+                />
+            </div>
+            <div class="pt-3 flex flex-wrap items-center gap-5">
+                <button type="button" class="btn-paper min-h-14 px-10 text-[15px] tracking-[0.16em] cursor-pointer">
+                    Send request
                 </button>
+                <span class="text-sm text-muted">We reply within [RESPONSE TIME].</span>
             </div>
         </form>
-
-        <div
-            class="border-t border-zinc-900 pt-12 flex flex-col md:flex-row justify-between items-center text-zinc-500 text-sm"
-        >
-            <div class="space-y-1 text-center md:text-left">
-                <p>info@tanukitattoo.com</p>
-                <p>+34 123 456 789</p>
-            </div>
-            <div class="flex gap-4 mt-6 md:mt-0">
-                <a href="#" class="hover:text-pink-500 transition-colors"
-                    >Instagram</a
-                >
-                <a href="#" class="hover:text-pink-500 transition-colors"
-                    >Facebook</a
-                >
-                <a href="#" class="hover:text-pink-500 transition-colors"
-                    >Twitter</a
-                >
-            </div>
-        </div>
     </div>
 </section>

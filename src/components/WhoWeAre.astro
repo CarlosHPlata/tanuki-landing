@@ -3,47 +3,56 @@
 ---
 
 <section
-    class="relative py-24 px-6 md:px-12 w-full bg-zinc-950 text-white overflow-hidden"
-    id="who-we-are"
+	id="who-we-are"
+	class="bg-ink border-t border-line px-[clamp(20px,5vw,64px)] py-[clamp(80px,9vw,144px)]"
 >
-    <div
-        class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center"
-    >
-        <div class="space-y-6 z-10">
-            <h2
-                class="text-4xl md:text-6xl font-sans font-bold tracking-tight text-white leading-tight"
-            >
-                WE ARE <span class="text-pink-500">TANUKI</span>
-            </h2>
-            <p
-                class="text-lg md:text-xl text-zinc-400 font-light leading-relaxed"
-            >
-                Born from the shadowy depths of tradition and modern artistry.
-                We are a collective of artists dedicated to the permanent craft.
-                We don't just tattoo; we transform.
-            </p>
-            <p
-                class="text-lg md:text-xl text-zinc-400 font-light leading-relaxed"
-            >
-                Our studio in La Nucia is a sanctuary for self-expression. Every
-                line, every shade, every drop of ink is a testament to our
-                obsession with perfection.
-            </p>
-        </div>
-
-        <div
-            class="relative h-96 w-full rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800 group"
-        >
-            <!-- Decorartive elements -->
-            <div
-                class="absolute inset-0 bg-gradient-to-br from-pink-500/20 to-transparent opacity-50 group-hover:opacity-75 transition-opacity duration-700"
-            >
-            </div>
-            <div
-                class="absolute inset-0 flex items-center justify-center text-zinc-700 font-sans text-9xl font-bold opacity-10 select-none"
-            >
-                ART
-            </div>
-        </div>
-    </div>
+	<div class="max-w-7xl mx-auto flex flex-wrap items-center gap-[clamp(40px,6vw,96px)]">
+		<div
+			id="who-photo"
+			class="ph relative flex-[1_1_380px] min-w-0 aspect-[4/5] rounded overflow-hidden border border-line"
+		>
+			<div
+				aria-hidden="true"
+				class="absolute inset-0 bg-[linear-gradient(200deg,rgb(255_45_135/0.22),rgb(11_10_12/0)_55%)]"
+			>
+			</div>
+			<span class="absolute left-5 bottom-[18px] text-xs tracking-[0.12em] uppercase text-muted"
+				>[Photo: studio interior at night, neon sign on]</span
+			>
+			<div
+				aria-hidden="true"
+				class="absolute top-6 right-6 size-[76px] border-[3px] border-ember rounded-md flex items-center justify-center font-jp font-black text-[44px] text-ember -rotate-6"
+			>
+				狸
+			</div>
+		</div>
+		<div class="flex-[1_1_420px] min-w-0 flex flex-col gap-7">
+			<span class="eyebrow">01 · 私たち · Who we are</span>
+			<h2 class="section-title">We are <span class="text-accent">Tanuki</span></h2>
+			<p class="m-0 text-[clamp(18px,1.5vw,20px)] leading-[1.65] text-muted max-w-[54ch]">
+				In Japanese folklore the tanuki is a shapeshifter — a trickster who
+				changes skin at will. That's the job. We take the story you bring us
+				and give it a new skin, one line at a time.
+			</p>
+			<p class="m-0 text-[clamp(18px,1.5vw,20px)] leading-[1.65] text-muted max-w-[54ch]">
+				Our studio in La Nucía is a sanctuary for self-expression. Every
+				line, every shade, every drop of ink is a testament to our obsession
+				with the permanent craft.
+			</p>
+			<dl class="m-0 grid grid-cols-3 gap-4 pt-6 border-t border-line">
+				<div class="flex flex-col-reverse gap-1.5">
+					<dt class="text-[13px] tracking-[0.12em] uppercase text-muted">Years inking</dt>
+					<dd class="m-0 text-[clamp(28px,3vw,40px)] font-bold">[YRS]</dd>
+				</div>
+				<div class="flex flex-col-reverse gap-1.5">
+					<dt class="text-[13px] tracking-[0.12em] uppercase text-muted">Resident artists</dt>
+					<dd class="m-0 text-[clamp(28px,3vw,40px)] font-bold">[N]</dd>
+				</div>
+				<div class="flex flex-col-reverse gap-1.5">
+					<dt class="text-[13px] tracking-[0.12em] uppercase text-muted">Pieces healed</dt>
+					<dd class="m-0 text-[clamp(28px,3vw,40px)] font-bold">[N]</dd>
+				</div>
+			</dl>
+		</div>
+	</div>
 </section>

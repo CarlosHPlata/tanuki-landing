@@ -1,0 +1,113 @@
+---
+const styles = [
+    {
+        kanji: "刺青",
+        name: "Irezumi",
+        nameClass: "sunset-text",
+        text: "Traditional Japanese work: koi, dragons, hannya, peonies and wind bars. Large-scale pieces planned around the body's flow — sleeves, backs, full suits.",
+        link: "See irezumi work",
+        reverse: false,
+        grid: "grid-cols-2 grid-rows-[260px_260px]",
+        tiles: [
+            { label: "[Photo: full back piece — dragon]", cls: "row-span-2" },
+            { label: "[Photo: koi sleeve]" },
+            { label: "[Photo: hannya detail]" },
+        ],
+    },
+    {
+        kanji: "墨",
+        name: "Blackwork",
+        nameClass: "text-paper",
+        text: "Bold, solid black. Ornamental, geometric and dotwork pieces with contrast that reads from across the street and holds for decades.",
+        link: "See blackwork",
+        reverse: true,
+        grid: "grid-cols-3 grid-rows-[340px_180px]",
+        tiles: [
+            { label: "[Photo: ornamental forearm, wide crop]", cls: "col-span-3" },
+            { label: "[Dotwork]", small: true },
+            { label: "[Geometric]", small: true },
+            { label: "[Mandala]", small: true },
+        ],
+    },
+    {
+        kanji: "光",
+        name: "Neo-Trad",
+        nameClass: "text-accent [text-shadow:0_0_36px_rgb(255_45_135/0.5)]",
+        text: "Heavy outlines, saturated colour, a little Vice City in every piece. Tigers, roses, daggers and tanuki — turned up to neon.",
+        link: "See colour work",
+        reverse: false,
+        grid: "grid-cols-2 grid-rows-[200px_320px]",
+        tiles: [
+            { label: "[Photo: rose & dagger]" },
+            { label: "[Photo: tiger thigh piece]", cls: "row-span-2", glow: true },
+            { label: "[Photo: neon tanuki]" },
+        ],
+    },
+];
+---
+
+<section id="styles" class="bg-ink border-t border-line">
+	<div
+		class="max-w-7xl mx-auto px-[clamp(20px,5vw,64px)] pt-[clamp(80px,9vw,144px)] flex flex-col gap-4"
+	>
+		<span class="eyebrow">02 · 流派 · Styles</span>
+		<h2 class="section-title">Three ways<br />to wear it</h2>
+	</div>
+
+	{
+		styles.map((s, i) => (
+			<article
+				class:list={[
+					"style-panel relative max-w-7xl mx-auto px-[clamp(20px,5vw,64px)] py-[clamp(64px,7vw,112px)] flex flex-wrap items-center gap-[clamp(32px,5vw,80px)] bg-ink",
+					s.reverse && "flex-row-reverse",
+					i > 0 && "border-t border-line",
+				]}
+			>
+				<div class="relative flex-[1_1_340px] min-w-0 flex flex-col gap-5">
+					<span
+						aria-hidden="true"
+						class="style-kanji kanji-outline absolute -left-3 -top-[90px] font-jp font-black text-[220px] leading-none select-none"
+					>
+						{s.kanji}
+					</span>
+					<span class="relative font-jp font-bold text-xl text-ember">{s.kanji}</span>
+					<h3
+						class:list={[
+							"style-name relative m-0 font-bold text-[clamp(56px,7.5vw,112px)] leading-[0.9] tracking-[-0.02em] uppercase",
+							s.nameClass,
+						]}
+					>
+						{s.name}
+					</h3>
+					<p class="relative m-0 text-[19px] leading-[1.65] text-muted max-w-[42ch]">{s.text}</p>
+					<a
+						href="#portfolio"
+						class="relative text-sm font-bold tracking-[0.16em] uppercase text-accent hover:text-paper transition-colors"
+					>
+						{s.link} →
+					</a>
+				</div>
+				<div class:list={["style-collage flex-[1.5_1_460px] min-w-0 grid gap-4", s.grid]}>
+					{s.tiles.map((t) => (
+						<div class:list={["ph style-tile relative rounded border border-line overflow-hidden", t.cls]}>
+							{t.glow && (
+								<div
+									aria-hidden="true"
+									class="absolute inset-0 bg-[linear-gradient(0deg,rgb(255_45_135/0.25),rgb(11_10_12/0)_60%)]"
+								/>
+							)}
+							<span
+								class:list={[
+									"absolute tracking-[0.1em] uppercase text-muted",
+									t.small ? "left-3 bottom-3 text-[11px]" : "left-4 bottom-3.5 text-xs",
+								]}
+							>
+								{t.label}
+							</span>
+						</div>
+					))}
+				</div>
+			</article>
+		))
+	}
+</section>

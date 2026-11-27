@@ -3,10 +3,15 @@ import Layout from "@/layouts/Layout.astro";
 import HeroKeyBackground from "@/assets/hero-key-background.webp";
 import HeroKeyBackgroundMobile from "@/assets/hero-key-background-mobile.webp";
 import Logo from "@/assets/tanuki_logo.svg";
+import Intro from "@/components/Intro.astro";
 import WhoWeAre from "@/components/WhoWeAre.astro";
+import Styles from "@/components/Styles.astro";
+import Portfolio from "@/components/Portfolio.astro";
+import Process from "@/components/Process.astro";
+import Flash from "@/components/Flash.astro";
 import WhereWeAre from "@/components/WhereWeAre.astro";
 import Contact from "@/components/Contact.astro";
-import Portfolio from "@/components/Portfolio.astro";
+import Outro from "@/components/Outro.astro";
 import SideMenu from "@/components/SideMenu.astro";
 ---
 
@@ -15,41 +20,56 @@ import SideMenu from "@/components/SideMenu.astro";
 
 	<header
 		id="header"
-		class="fixed top-0 left-0 w-full z-40 p-8 md:p-16 flex justify-between items-center mix-blend-difference text-white pointer-events-none"
+		class="fixed top-0 left-0 w-full z-40 p-[clamp(20px,4.4vw,64px)] flex justify-between items-center text-paper pointer-events-none"
 	>
 		<div class="pointer-events-auto">
 			<Logo
 				id="header-logo"
-				class="size-6 hover:text-pink-500 transition-colors cursor-pointer opacity-0"
+				class="size-6 hover:text-accent transition-colors cursor-pointer opacity-0"
 			/>
 		</div>
-		<button
-			id="menu-button"
-			class="pointer-events-auto hover:text-pink-500 transition-colors"
-			aria-label="Menu"
-		>
-			<svg
-				xmlns="http://www.w3.org/2000/svg"
-				fill="none"
-				viewBox="0 0 24 24"
-				stroke-width="1.5"
-				stroke="currentColor"
-				class="size-8"
+		<div class="flex items-center gap-4 pointer-events-auto">
+			<a
+				href="#contact"
+				class="btn-paper min-h-11 px-[22px] text-sm tracking-[0.14em]"
+				>Book</a
 			>
-				<path
-					stroke-linecap="round"
-					stroke-linejoin="round"
-					d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path>
-			</svg>
-		</button>
+			<button
+				id="menu-button"
+				class="flex items-center justify-center size-11 hover:text-accent transition-colors"
+				aria-label="Open menu"
+			>
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					fill="none"
+					viewBox="0 0 24 24"
+					stroke-width="1.5"
+					stroke="currentColor"
+					class="size-8"
+					aria-hidden="true"
+				>
+					<path
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path>
+				</svg>
+			</button>
+		</div>
 	</header>
 
-	<div id="hero-wrapper" class="relative w-full h-screen">
+	<div id="hero-wrapper" class="relative w-full h-screen overflow-hidden bg-ink">
+		<div
+			id="hero-glow"
+			aria-hidden="true"
+			class="absolute left-1/2 -bottom-[320px] w-[1100px] max-w-[200vw] h-[640px] -translate-x-1/2 rounded-full opacity-0 bg-[radial-gradient(closest-side,rgb(255_45_135/0.28),rgb(255_74_46/0.10)_60%,rgb(11_10_12/0)_100%)]"
+		>
+		</div>
+
 		<div
 			id="logo-mask"
-			class="absolute inset-0 w-full h-full z-10 pointer-events-none"
+			class="sunset-bg absolute inset-0 w-full h-full z-10 pointer-events-none will-change-[mask-size]"
 		>
-			<section class="w-full h-full">
+			<div id="hero-art" class="relative w-full h-full">
 				<picture
 					id="hero-key"
 					class="w-full h-full scale-125 block overflow-hidden"
@@ -61,46 +81,70 @@ import SideMenu from "@/components/SideMenu.astro";
 					<img
 						id="hero-key-background"
 						src={HeroKeyBackgroundMobile.src}
+						alt=""
 						class="w-full h-full object-cover"
 					/>
 				</picture>
-			</section>
+				<div
+					id="hero-tint"
+					aria-hidden="true"
+					class="absolute inset-0 opacity-0 mix-blend-screen bg-[linear-gradient(180deg,rgb(255_45_135/0.25),rgb(255_74_46/0.1)_60%,rgb(255_181_71/0)_100%)]"
+				>
+				</div>
+			</div>
 		</div>
 
-		<div
-			id="hero-text"
-			class="absolute left-0 w-full text-center z-20 top-[50%] lg:top-[65%] text-white font-bold tracking-[0.2em] uppercase opacity-0 pointer-events-none mix-blend-difference"
-		>
-			<h1 class="md:text-6xl flex flex-col gap-2">
-				<h1 class="text-7xl md:text-9xl font-shuriken text-pink-500">
+		<!-- Entrance layer: revealed by a light that spreads down from the top -->
+		<div id="hero-entrance" class="absolute inset-0 z-20 pointer-events-none">
+			<span
+				aria-hidden="true"
+				class="hidden md:block absolute left-14 top-1/2 -translate-y-1/2 [writing-mode:vertical-rl] font-jp font-black text-[40px] tracking-[0.3em] text-ember"
+				>狸刺青</span
+			>
+			<span
+				aria-hidden="true"
+				class="hidden md:block absolute right-14 top-1/2 -translate-y-1/2 [writing-mode:vertical-rl] text-[13px] tracking-[0.4em] uppercase text-muted"
+				>La Nucía · Alicante · Spain</span
+			>
+
+			<div
+				id="hero-text"
+				class="absolute left-0 w-full z-20 top-[62%] px-5 text-center uppercase pointer-events-none flex flex-col items-center gap-3"
+			>
+				<h1
+					class="m-0 font-shuriken font-normal text-[clamp(64px,10vw,136px)] leading-none tracking-[0.12em] text-paper [text-shadow:0_0_40px_rgb(255_45_135/0.35)]"
+				>
 					Tanuki
 				</h1>
-				<h2 class="text-4xl md:text-6xl">Tattoo Studio</h2>
-			</h1>
-		</div>
-
-		<div
-			class="absolute inset-0 flex flex-col justify-end h-full p-8 md:p-16 w-full z-20 pointer-events-none mix-blend-difference text-white"
-		>
-			<footer class="pointer-events-auto">
-				<!-- Hero Footer Content -->
-			</footer>
+				<p
+					class="m-0 font-bold text-[clamp(22px,3.6vw,52px)] leading-none tracking-[0.32em] text-paper"
+				>
+					Tattoo Studio
+				</p>
+			</div>
 		</div>
 	</div>
 
-	<main class="relative z-30 bg-black">
+	<main class="relative z-30 bg-ink">
+		<Intro />
 		<WhoWeAre />
-		<WhereWeAre />
+		<Styles />
 		<Portfolio />
+		<Process />
+		<Flash />
+		<WhereWeAre />
 		<Contact />
+		<Outro />
 	</main>
 </Layout>
 
 <style>
+	#hero-entrance {
+		visibility: hidden;
+	}
 	#logo-mask {
-		background: white;
 		mask-image: url("/tanuki_mask.svg");
-		mask-position: center 25%;
+		mask-position: center 24%;
 		mask-repeat: no-repeat;
 		mask-size: clamp(5000vh, 3500%, 0vh);
 	}
@@ -112,45 +156,180 @@ import SideMenu from "@/components/SideMenu.astro";
 
 	gsap.registerPlugin(ScrollTrigger);
 
-	const timeline = gsap.timeline({
-		scrollTrigger: {
-			trigger: "#hero-wrapper",
-			start: "top top",
-			end: "+=150%", // Reduced from 200% to improve flow
-			scrub: 1,
-			pin: true,
-		},
-	});
+	const mm = gsap.matchMedia();
+	const FINAL_MASK = "clamp(20vh, 25%, 260px)";
+	const LIGHT_OFF = "radial-gradient(circle at 50% 0vh, black 0%, transparent 0%)";
+	const LIGHT_ON = "radial-gradient(circle at 50% 0vh, black 50%, transparent 100%)";
 
-	timeline
-		.to("#hero-key", { duration: 1, scale: 1 })
-		.to(
-			"#logo-mask",
-			{
-				maskSize: "clamp(20vh, 25%, 30vh)",
-			},
-			0,
-		)
-		// Fade out hero content slightly before unpinning to transition to content
-		.to("#hero-key", { opacity: 0, duration: 0.5 }, 0.8)
-		.fromTo(
-			"#hero-text",
-			{ y: 20, autoAlpha: 0 },
-			{ y: 0, autoAlpha: 1, duration: 0.5 },
-			">-0.2",
-		);
-	// Logo Animation
+	mm.add(
+		{
+			motion: "(prefers-reduced-motion: no-preference)",
+			reduce: "(prefers-reduced-motion: reduce)",
+		},
+		(ctx) => {
+			const { motion } = ctx.conditions as { motion: boolean };
+
+			// ---------- Hero: the dive into the tanuki ----------
+			if (!motion) {
+				// Show the resting end state, no pinning or travel
+				gsap.set("#hero-key", { scale: 1 });
+				gsap.set("#logo-mask", { maskSize: FINAL_MASK });
+				gsap.set("#hero-art", { opacity: 0 });
+				gsap.set("#hero-glow", { opacity: 1 });
+				gsap.set("#hero-entrance", { autoAlpha: 1 });
+				return;
+			}
+
+			gsap.set("#hero-entrance", { autoAlpha: 1, maskImage: LIGHT_OFF });
+			gsap.set("#hero-text", { filter: "blur(14px)", scale: 1.06 });
+
+			gsap.timeline({
+				defaults: { ease: "power1.inOut" },
+				scrollTrigger: {
+					trigger: "#hero-wrapper",
+					start: "top top",
+					end: "+=200%",
+					scrub: 2.5,
+					pin: true,
+				},
+			})
+				// The art settles while the mask closes around the tanuki
+				.to("#hero-key", { scale: 1, duration: 1 })
+				.to("#logo-mask", { maskSize: FINAL_MASK, duration: 1 }, "<")
+				.to("#hero-tint", { opacity: 1, duration: 0.5 }, 0.35)
+				// The art burns out, leaving the sunset tanuki
+				.to("#hero-art", { opacity: 0, duration: 0.5 })
+				.to("#hero-glow", { opacity: 1, duration: 0.6 }, "<")
+				// A light spreads down from the top and pulls the title into focus
+				.to("#hero-entrance", { maskImage: LIGHT_ON, duration: 1 }, "<")
+				.to(
+					"#hero-text",
+					{ filter: "blur(0px)", scale: 1, duration: 0.8, ease: "expo.out" },
+					"<0.2",
+				);
+
+			// ---------- Who we are: photo drifts against the copy ----------
+			gsap.to("#who-photo", {
+				y: -90,
+				ease: "none",
+				scrollTrigger: {
+					trigger: "#who-we-are",
+					start: "top bottom",
+					end: "bottom top",
+					scrub: 2,
+				},
+			});
+
+			// ---------- Intro: headline rises line by line, kanji drifts ----------
+			gsap.from(".intro-line", {
+				yPercent: 110,
+				duration: 1.1,
+				ease: "expo.out",
+				stagger: 0.12,
+				scrollTrigger: { trigger: "#intro", start: "top 70%" },
+			});
+			gsap.to("#intro-kanji", {
+				yPercent: -40,
+				ease: "none",
+				scrollTrigger: {
+					trigger: "#intro",
+					start: "top bottom",
+					end: "bottom top",
+					scrub: 2,
+				},
+			});
+
+			// ---------- Styles: photos are uncovered and drift, names slide in ----------
+			gsap.utils.toArray<HTMLElement>(".style-panel").forEach((panel) => {
+				const scrub = { trigger: panel, scrub: 2 };
+				gsap.from(panel.querySelector(".style-name"), {
+					x: -80,
+					opacity: 0,
+					ease: "power1.out",
+					scrollTrigger: { ...scrub, start: "top 85%", end: "top 40%" },
+				});
+				gsap.fromTo(
+					panel.querySelectorAll(".style-tile"),
+					{ clipPath: "inset(100% 0% 0% 0%)" },
+					{
+						clipPath: "inset(0% 0% 0% 0%)",
+						ease: "power2.out",
+						stagger: 0.15,
+						scrollTrigger: { ...scrub, start: "top 80%", end: "top 25%" },
+					},
+				);
+				gsap.to(panel.querySelector(".style-collage"), {
+					y: -140,
+					ease: "none",
+					scrollTrigger: { ...scrub, start: "top bottom", end: "bottom top" },
+				});
+				gsap.to(panel.querySelector(".style-kanji"), {
+					y: -60,
+					x: 30,
+					ease: "none",
+					scrollTrigger: { ...scrub, start: "top bottom", end: "bottom top" },
+				});
+			});
+
+			// ---------- Process: the steps arrive as a list ----------
+			gsap.from(".process-step", {
+				y: 40,
+				opacity: 0,
+				duration: 0.7,
+				ease: "expo.out",
+				stagger: 0.1,
+				scrollTrigger: { trigger: "#process-steps", start: "top 80%" },
+			});
+
+			// ---------- Flash: the sheet deals out ----------
+			ScrollTrigger.batch(".flash-card", {
+				start: "top 88%",
+				once: true,
+				onEnter: (cards) =>
+					gsap.from(cards, {
+						y: 32,
+						opacity: 0,
+						rotate: -1.5,
+						duration: 0.7,
+						ease: "expo.out",
+						stagger: 0.06,
+					}),
+			});
+
+			// ---------- Outro: the finale pins and comes forward ----------
+			gsap.timeline({
+				defaults: { ease: "power1.inOut" },
+				scrollTrigger: {
+					trigger: "#outro",
+					start: "top top",
+					end: "+=80%",
+					scrub: 1.5,
+					pin: true,
+				},
+			})
+				.fromTo("#outro-glow", { opacity: 0.25, scale: 0.7 }, { opacity: 1, scale: 1 }, 0)
+				.fromTo("#outro-logo", { scale: 0.7 }, { scale: 1 }, 0)
+				.fromTo(
+					"#outro-date",
+					{ maskImage: LIGHT_OFF },
+					{ maskImage: LIGHT_ON },
+					0.2,
+				);
+		},
+	);
+
+	// Header logo fades in once the content reaches the top
 	gsap.to("#header-logo", {
 		scrollTrigger: {
 			trigger: "main",
-			start: "top 15%", // Triggers when main section is near the top
+			start: "top 15%",
 			toggleActions: "play reverse play reverse",
 		},
 		opacity: 1,
 		duration: 0.3,
 	});
 
-	// Menu Button Logic
+	// Menu button
 	const menuBtn = document.getElementById("menu-button");
 	menuBtn?.addEventListener("click", () => {
 		document.dispatchEvent(new CustomEvent("menu-open"));

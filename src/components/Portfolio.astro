@@ -1,58 +1,118 @@
 ---
-const images = [
-    {
-        src: "https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&q=80&w=600",
-        alt: "Tattoo Work 1",
-    },
-    {
-        src: "https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&q=80&w=600",
-        alt: "Tattoo Work 2",
-    },
-    {
-        src: "https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?auto=format&fit=crop&q=80&w=600",
-        alt: "Tattoo Work 3",
-    },
-    {
-        src: "https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?auto=format&fit=crop&q=80&w=600",
-        alt: "Tattoo Work 4",
-    },
-    {
-        src: "https://images.unsplash.com/photo-1582738411706-bfc8e691d1c2?auto=format&fit=crop&q=80&w=600",
-        alt: "Tattoo Work 5",
-    },
-    {
-        src: "https://images.unsplash.com/photo-1582738411706-bfc8e691d1c2?auto=format&fit=crop&q=80&w=600",
-        alt: "Tattoo Work 6",
-    },
+const filters = [
+    { id: "all", label: "All" },
+    { id: "irezumi", label: "Irezumi" },
+    { id: "blackwork", label: "Blackwork" },
+    { id: "neotrad", label: "Neo-trad" },
+];
+
+const styleNames: Record<string, string> = {
+    irezumi: "Irezumi",
+    blackwork: "Blackwork",
+    neotrad: "Neo-trad",
+};
+
+// Swap each placeholder for a real photo by adding `src` (and `alt`).
+const works: { label: string; style: string; height: number; src?: string; alt?: string }[] = [
+    { label: "[Koi sleeve]", style: "irezumi", height: 440 },
+    { label: "[Ornamental hand]", style: "blackwork", height: 300 },
+    { label: "[Neon tiger]", style: "neotrad", height: 380 },
+    { label: "[Hannya back piece]", style: "irezumi", height: 520 },
+    { label: "[Dotwork mandala]", style: "blackwork", height: 340 },
+    { label: "[Rose & dagger]", style: "neotrad", height: 300 },
+    { label: "[Wave chest panel]", style: "irezumi", height: 360 },
+    { label: "[Geometric calf]", style: "blackwork", height: 460 },
+    { label: "[Maneki tanuki]", style: "neotrad", height: 400 },
 ];
 ---
 
-<section class="py-24 px-4 w-full bg-black text-white" id="portfolio">
-    <div class="max-w-7xl mx-auto space-y-12">
-        <h2
-            class="text-4xl md:text-6xl font-sans font-bold tracking-tight text-center"
-        >
-            SELECTED <span class="text-zinc-500">WORKS</span>
-        </h2>
+<section id="portfolio" class="bg-ink border-t border-line px-[clamp(20px,5vw,64px)] py-[clamp(80px,9vw,144px)]">
+    <div class="max-w-7xl mx-auto flex flex-col gap-10">
+        <div class="flex flex-wrap gap-6 justify-between items-end">
+            <div class="flex flex-col gap-4">
+                <span class="eyebrow">03 · 作品 · Selected works</span>
+                <h2 class="section-title">Healed &amp;<br />fresh</h2>
+            </div>
+            <div role="group" aria-label="Filter works by style" class="flex flex-wrap gap-2">
+                {
+                    filters.map((f, i) => (
+                        <button
+                            type="button"
+                            class="work-filter min-h-11 px-5 rounded-full text-[13px] font-bold tracking-[0.14em] uppercase cursor-pointer border transition-colors aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:border-paper aria-[pressed=false]:bg-transparent aria-[pressed=false]:text-paper aria-[pressed=false]:border-line-strong hover:border-paper"
+                            data-filter={f.id}
+                            aria-pressed={i === 0 ? "true" : "false"}
+                        >
+                            {f.label}
+                        </button>
+                    ))
+                }
+            </div>
+        </div>
 
-        <div class="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
+        <div id="works-grid" class="columns-[3_300px] gap-5">
             {
-                images.map((img) => (
-                    <div class="relative break-inside-avoid rounded-xl overflow-hidden group cursor-pointer">
-                        <img
-                            src={img.src}
-                            alt={img.alt}
-                            class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-110"
-                            loading="lazy"
-                        />
-                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                            <span class="text-white font-sans font-bold tracking-widest border border-white px-4 py-2 uppercase">
-                                View
-                            </span>
-                        </div>
-                    </div>
+                works.map((w) => (
+                    <figure
+                        class="work ph relative m-0 mb-5 break-inside-avoid rounded overflow-hidden border border-line"
+                        style={`height: ${w.height}px`}
+                        data-style={w.style}
+                    >
+                        {w.src && (
+                            <img src={w.src} alt={w.alt ?? ""} loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
+                        )}
+                        <figcaption class="absolute inset-x-0 bottom-0 p-4 flex justify-between gap-3 text-xs tracking-[0.1em] uppercase text-muted bg-[linear-gradient(0deg,rgb(11_10_12/0.85),rgb(11_10_12/0))]">
+                            <span>{w.label}</span>
+                            <span class="text-ember">{styleNames[w.style]}</span>
+                        </figcaption>
+                    </figure>
                 ))
             }
         </div>
+
+        <a
+            href="https://instagram.com"
+            target="_blank"
+            rel="noopener"
+            class="self-center inline-flex items-center min-h-12 px-7 border border-paper rounded-full text-sm font-bold tracking-[0.16em] uppercase hover:bg-paper hover:text-ink transition-colors"
+        >
+            More on Instagram →
+        </a>
     </div>
 </section>
+
+<script>
+    import { gsap } from "gsap";
+    import { Flip } from "gsap/Flip";
+
+    gsap.registerPlugin(Flip);
+
+    const buttons = document.querySelectorAll<HTMLButtonElement>(".work-filter");
+    const works = document.querySelectorAll<HTMLElement>("#works-grid .work");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+            const filter = button.dataset.filter ?? "all";
+            const state = Flip.getState(works);
+
+            buttons.forEach((b) =>
+                b.setAttribute("aria-pressed", String(b === button)),
+            );
+            works.forEach((work) => {
+                work.hidden = filter !== "all" && work.dataset.style !== filter;
+            });
+
+            if (reduceMotion.matches) return;
+            Flip.from(state, {
+                duration: 0.5,
+                ease: "power2.inOut",
+                onEnter: (els) =>
+                    gsap.fromTo(
+                        els,
+                        { autoAlpha: 0, scale: 0.96 },
+                        { autoAlpha: 1, scale: 1, duration: 0.4 },
+                    ),
+            });
+        });
+    });
+</script>
