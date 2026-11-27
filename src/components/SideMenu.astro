@@ -15,7 +15,7 @@ const links = [
 ];
 ---
 
-<aside id="side-menu" class="fixed inset-0 z-50 flex pointer-events-none" aria-label={t.menu.label}>
+<aside id="side-menu" class="fixed inset-0 z-50 flex pointer-events-none" aria-label={t.menu.label} inert>
     <!-- Key art backdrop: click to close -->
     <button
         id="menu-backdrop"
@@ -88,12 +88,26 @@ const links = [
     const menuBackdrop = document.getElementById("menu-backdrop");
     const menuPanel = document.getElementById("menu-panel");
     const closeBtn = document.getElementById("close-menu");
-    const links = document.querySelectorAll(".menu-link");
+    const menuButton = document.getElementById("menu-button");
+    const links = document.querySelectorAll<HTMLAnchorElement>(".menu-link");
     let isOpen = false;
+
+    // While the menu is open it is the only thing on the page: everything behind it leaves the tab order and the accessibility tree
+    const behind = () =>
+        [
+            document.getElementById("skip-link"),
+            document.getElementById("header"),
+            document.getElementById("hero-wrapper"),
+            document.querySelector("main"),
+            document.getElementById("keep-scrolling"),
+        ].filter((el): el is HTMLElement => Boolean(el));
 
     function openMenu() {
         if (!sideMenu || !menuBackdrop || !menuPanel) return;
         isOpen = true;
+        sideMenu.inert = false;
+        behind().forEach((el) => (el.inert = true));
+        menuButton?.setAttribute("aria-expanded", "true");
         sideMenu.classList.remove("pointer-events-none");
         menuBackdrop.style.display = "";
 
@@ -106,14 +120,21 @@ const links = [
         }, 10);
     }
 
-    function closeMenu() {
-        if (!sideMenu || !menuBackdrop || !menuPanel) return;
+    // `focusTarget`: where focus goes once the menu is shut (the menu button unless a link says otherwise)
+    function closeMenu(focusTarget: HTMLElement | null | undefined = menuButton) {
+        if (!sideMenu || !menuBackdrop || !menuPanel || !isOpen) return;
         isOpen = false;
         menuBackdrop.classList.add("opacity-0");
         menuPanel.classList.add("translate-x-full");
         delete menuPanel.dataset.open;
+        behind().forEach((el) => (el.inert = false));
+        menuButton?.setAttribute("aria-expanded", "false");
+        // The panel leaves the tab order now; it stays visible only for its exit transition
+        sideMenu.inert = true;
+        focusTarget?.focus({ preventScroll: true });
 
         setTimeout(() => {
+            if (isOpen) return; // reopened during the transition
             menuBackdrop.style.display = "none";
             sideMenu.classList.add("pointer-events-none");
         }, 500); // Match transition duration
@@ -123,14 +144,22 @@ const links = [
     document.addEventListener("menu-open", openMenu);
 
     // Close handlers
-    closeBtn?.addEventListener("click", closeMenu);
-    menuBackdrop?.addEventListener("click", closeMenu);
+    closeBtn?.addEventListener("click", () => closeMenu());
+    menuBackdrop?.addEventListener("click", () => closeMenu());
     document.addEventListener("keydown", (e) => {
         if (isOpen && e.key === "Escape") closeMenu();
     });
 
-    // Links close the menu; CSS smooth scrolling handles the jump
-    links.forEach((link) => link.addEventListener("click", closeMenu));
+    // Links close the menu; CSS smooth scrolling handles the jump.
+    // A section link also takes focus to that section, so the next Tab carries on from there.
+    links.forEach((link) =>
+        link.addEventListener("click", () => {
+            const hash = link.getAttribute("href") ?? "";
+            const section = hash.startsWith("#") ? document.querySelector<HTMLElement>(hash) : null;
+            if (section && !section.hasAttribute("tabindex")) section.setAttribute("tabindex", "-1");
+            closeMenu(section ?? menuButton);
+        }),
+    );
 </script>
 
 <style>

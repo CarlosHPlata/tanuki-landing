@@ -19,7 +19,8 @@ const no: Dict = {
 		findStudio: "Finn veien til studioet",
 		openMenu: "Åpne menyen",
 		language: "Språk",
-		scrollDown: "Rull ned"
+		scrollDown: "Rull ned",
+		skip: "Hopp til innholdet"
 	},
 	menu: {
 		label: "Nettstedsmeny",

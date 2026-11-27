@@ -19,7 +19,8 @@ const sv: Dict = {
 		findStudio: "Hitta till studion",
 		openMenu: "Öppna menyn",
 		language: "Språk",
-		scrollDown: "Scrolla ner"
+		scrollDown: "Scrolla ner",
+		skip: "Hoppa till innehållet"
 	},
 	menu: {
 		label: "Webbplatsmeny",

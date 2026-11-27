@@ -19,7 +19,8 @@ const es = {
 		findStudio: "Cómo llegar al estudio",
 		openMenu: "Abrir menú",
 		language: "Idioma",
-		scrollDown: "Bajar"
+		scrollDown: "Bajar",
+		skip: "Saltar al contenido"
 	},
 	menu: {
 		label: "Menú del sitio",

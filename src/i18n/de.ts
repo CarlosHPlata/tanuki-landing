@@ -19,7 +19,8 @@ const de: Dict = {
 		findStudio: "Zum Studio finden",
 		openMenu: "Menü öffnen",
 		language: "Sprache",
-		scrollDown: "Nach unten scrollen"
+		scrollDown: "Nach unten scrollen",
+		skip: "Zum Inhalt springen"
 	},
 	menu: {
 		label: "Seitenmenü",

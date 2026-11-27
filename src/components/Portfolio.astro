@@ -61,7 +61,7 @@ const scatter = (i: number) =>
 
     <div class="works-inner max-w-7xl mx-auto flex flex-col gap-10">
         <div class="works-head flex flex-col gap-4">
-            <span class="eyebrow">03 · 作品 · {t.works.eyebrow}</span>
+            <span class="eyebrow">03 · <span lang="ja">作品</span> · {t.works.eyebrow}</span>
             <h2 class="section-title" set:html={t.works.title} />
         </div>
 
@@ -158,6 +158,10 @@ const scatter = (i: number) =>
     </div>
 
     <dialog id="work-view" class="work-view" aria-labelledby="work-view-title">
+        <!-- First in the DOM so Tab moves forward from it through the controls; placed top right by CSS -->
+        <button type="button" class="work-view-icon work-view-close" data-close aria-label={t.works.close}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
         <div class="work-view-bg" data-close></div>
         <div class="work-view-media" data-close>
             <div class="work-view-frame">
@@ -186,9 +190,6 @@ const scatter = (i: number) =>
                 </button>
             </div>
         </div>
-        <button type="button" class="work-view-icon work-view-close" data-close aria-label={t.works.close}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6 6 18" /></svg>
-        </button>
     </dialog>
 </section>
 
@@ -483,6 +484,7 @@ const scatter = (i: number) =>
     }
     .work-view-close {
         position: absolute;
+        z-index: 2;
         top: 16px;
         right: 20px;
     }

@@ -41,9 +41,9 @@ const { locale, t } = useI18n(Astro);
 				href="https://instagram.com"
 				target="_blank"
 				rel="noopener"
-				aria-label={t.book.instagram}
-				class="btn-paper min-h-11 gap-2 pl-4 pr-[22px] text-sm tracking-[0.14em]"
-				><InstagramIcon class="size-5" />{t.book.short}</a
+				class="btn-paper min-h-11 gap-2 px-3 min-[360px]:pl-4 min-[360px]:pr-[22px] text-sm tracking-[0.14em]"
+				><InstagramIcon class="size-5" /><span class="max-[359px]:sr-only">{t.book.short}</span
+				><span class="sr-only"> (Instagram)</span></a
 			>
 			<!-- TODO: point at the studio's map location -->
 			<a
@@ -74,6 +74,8 @@ const { locale, t } = useI18n(Astro);
 			<LangSwitch />
 			<button
 				id="menu-button"
+				aria-expanded="false"
+				aria-controls="menu-panel"
 				class="flex items-center justify-center size-11 hover:text-accent transition-colors"
 				aria-label={t.header.openMenu}
 			>
@@ -95,7 +97,7 @@ const { locale, t } = useI18n(Astro);
 		</div>
 	</header>
 
-	<div id="hero-wrapper" class="relative w-full h-screen overflow-hidden bg-ink">
+	<section id="hero-wrapper" aria-labelledby="hero-title" class="relative w-full h-screen overflow-hidden bg-ink">
 		<div
 			id="hero-glow"
 			aria-hidden="true"
@@ -150,6 +152,7 @@ const { locale, t } = useI18n(Astro);
 				class="absolute left-0 w-full z-20 top-[62%] px-5 text-center uppercase pointer-events-none flex flex-col items-center gap-3"
 			>
 				<h1
+					id="hero-title"
 					class="m-0 font-shuriken font-normal text-[clamp(64px,10vw,136px)] leading-none tracking-[0.12em] text-paper [text-shadow:0_0_40px_rgb(255_45_135/0.35)]"
 				>
 					Tanuki
@@ -161,9 +164,9 @@ const { locale, t } = useI18n(Astro);
 				</p>
 			</div>
 		</div>
-	</div>
+	</section>
 
-	<main class="relative z-30 bg-ink">
+	<main id="main" tabindex="-1" class="relative z-30 bg-ink">
 		<WhoWeAre />
 		<WhereWeAre />
 		<Portfolio />
@@ -175,7 +178,8 @@ const { locale, t } = useI18n(Astro);
 </Layout>
 
 <style>
-	#hero-entrance {
+	/* Hidden only once JS is known to run (it reveals the entrance); without JS the title must stay readable */
+	:global(html.js) #hero-entrance {
 		visibility: hidden;
 	}
 	#logo-mask {
@@ -196,6 +200,9 @@ const { locale, t } = useI18n(Astro);
 	const FINAL_MASK = "clamp(20vh, 25%, 260px)";
 	const LIGHT_OFF = "radial-gradient(circle at 50% 0vh, black 0%, transparent 0%)";
 	const LIGHT_ON = "radial-gradient(circle at 50% 0vh, black 50%, transparent 100%)";
+	// The outro headline is wide, so its reveal is an ellipse that covers the whole line.
+	const OUTRO_OFF = "radial-gradient(ellipse 100% 180% at 50% 0%, black 0%, transparent 0%)";
+	const OUTRO_ON = "radial-gradient(ellipse 100% 180% at 50% 0%, black 70%, transparent 100%)";
 
 	mm.add(
 		{
@@ -329,8 +336,8 @@ const { locale, t } = useI18n(Astro);
 				.fromTo("#outro-logo", { scale: 0.7 }, { scale: 1 }, 0)
 				.fromTo(
 					"#outro-date",
-					{ maskImage: LIGHT_OFF },
-					{ maskImage: LIGHT_ON },
+					{ maskImage: OUTRO_OFF },
+					{ maskImage: OUTRO_ON },
 					0.2,
 				);
 		},

@@ -42,7 +42,7 @@ const { locale, t } = useI18n(Astro);
 						href={localePath(code)}
 						hreflang={locales[code].lang}
 						lang={locales[code].lang}
-						aria-current={code === locale ? "true" : undefined}
+						aria-current={code === locale ? "page" : undefined}
 						class="flex items-baseline justify-between gap-6 min-h-11 px-3 py-2.5 rounded-sm text-base text-paper hover:bg-panel hover:text-accent transition-colors aria-[current]:text-accent"
 					>
 						{locales[code].name}
@@ -68,6 +68,11 @@ const { locale, t } = useI18n(Astro);
 		// Close on a click anywhere else, and on Escape (handing focus back to the button)
 		document.addEventListener("click", (event) => {
 			if (!list.hidden && !root.contains(event.target as Node)) toggle(false);
+		});
+		// Tabbing out of the switcher closes it too
+		root.addEventListener("focusout", (event) => {
+			const next = event.relatedTarget as Node | null;
+			if (!list.hidden && next && !root.contains(next)) toggle(false);
 		});
 		document.addEventListener("keydown", (event) => {
 			if (list.hidden || event.key !== "Escape") return;

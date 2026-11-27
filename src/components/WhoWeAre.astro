@@ -36,7 +36,7 @@ const { t } = useI18n(Astro);
 			</div>
 		</div>
 		<div class="flex-[1_1_420px] min-w-0 flex flex-col gap-7">
-			<span class="eyebrow">01 · 私たち · {t.nav.who}</span>
+			<span class="eyebrow">01 · <span lang="ja">私たち</span> · {t.nav.who}</span>
 			<h2 class="section-title" set:html={t.who.title} />
 			<p class="m-0 text-[clamp(18px,1.5vw,20px)] leading-[1.65] text-muted max-w-[54ch]">
 				{t.who.p1}

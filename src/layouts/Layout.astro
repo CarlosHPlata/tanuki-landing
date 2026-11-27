@@ -13,15 +13,22 @@ const { lang, t } = useI18n(Astro);
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700;900&display=swap&text=%E7%8B%B8%E5%88%BA%E9%9D%92%E6%B0%B8%E9%81%A0%E7%A7%81%E3%81%9F%E3%81%A1%E6%B5%81%E6%B4%BE%E5%A2%A8%E5%85%89%E4%BD%9C%E5%93%81%E6%B5%81%E3%82%8C%E5%9C%B0%E5%9B%B3%E4%BA%88%E7%B4%84%E9%AF%89%E8%88%AC%E7%89%A1%E6%B3%A2%E8%9B%87%E9%B6%B4%E9%AC%BC" />
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700;900&display=swap&text=%E7%8B%B8%E5%88%BA%E9%9D%92%E6%B0%B8%E9%81%A0%E7%A7%81%E3%81%9F%E3%81%A1%E6%B5%81%E6%B4%BE%E5%A2%A8%E5%85%89%E4%BD%9C%E5%93%81%E6%B5%81%E3%82%8C%E5%9C%B0%E5%9B%B3%E4%BA%88%E7%B4%84%E9%AF%89%E8%88%AC%E7%89%A1%E6%B3%A2%E8%9B%87%E9%B6%B4%E9%AC%BC%E6%BC%AB%E4%BB%96" />
+		<script is:inline>document.documentElement.classList.add("js");</script>
 		<meta name="generator" content={Astro.generator} />
 		<title>Tanuki Studio - {t.place.town}</title>
 	</head>
 	<body>
+		<a
+			href="#main"
+			id="skip-link"
+			class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-5 focus:py-3 focus:rounded-full focus:bg-paper focus:text-ink focus:font-bold focus:uppercase focus:tracking-[0.14em] focus:text-sm"
+			>{t.header.skip}</a
+		>
 		<slot />
 		<button
 			id="keep-scrolling"
-			class="fixed bottom-5 right-0 left-0 mx-auto size-11 flex items-center justify-center text-accent drop-shadow-2xl animate-bounce-pulse cursor-pointer group pointer-events-auto z-50 transition-colors hover:text-ember"
+			class="fixed bottom-5 right-0 left-0 mx-auto size-11 flex items-center justify-center text-accent drop-shadow-2xl motion-safe:animate-bounce-pulse cursor-pointer group pointer-events-auto z-50 transition-colors hover:text-ember"
 			aria-label={t.header.scrollDown}
 		>
 			<KeepScrolling class="size-8 mx-auto" />
@@ -77,6 +84,18 @@ const { lang, t } = useI18n(Astro);
 		margin: 0;
 		width: 100%;
 		scroll-behavior: smooth;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		html,
+		body {
+			scroll-behavior: auto;
+		}
+	}
+
+	/* Elements focused by script (skip link target, menu jumps) need no ring of their own */
+	[tabindex="-1"]:focus {
+		outline: none;
 	}
 
 	/* Tanuki "Vice City" treatment: shared surfaces and text effects */
@@ -207,15 +226,29 @@ const { lang, t } = useI18n(Astro);
 		"#outro",
 	];
 
-	keepScrolling?.addEventListener("click", () => {
-		const nextSection = sectionSelectors
+	// The first section whose top is more than 10px below the viewport top
+	const findNext = () =>
+		sectionSelectors
 			.map((selector) => document.querySelector(selector))
-			.find((el) => {
-				if (!el) return false;
-				const rect = el.getBoundingClientRect();
-				// Find the first section whose top is more than 10px below the viewport top
-				return rect.top > 10;
-			});
+			.find((el) => el && el.getBoundingClientRect().top > 10);
+
+	// Nothing left to scroll to: take the button away rather than leave it doing nothing
+	let queued = false;
+	const sync = () => {
+		queued = false;
+		if (keepScrolling) keepScrolling.hidden = !findNext();
+	};
+	window.addEventListener(
+		"scroll",
+		() => {
+			if (!queued) (queued = true), requestAnimationFrame(sync);
+		},
+		{ passive: true },
+	);
+	sync();
+
+	keepScrolling?.addEventListener("click", () => {
+		const nextSection = findNext();
 
 		if (nextSection) {
 			nextSection.scrollIntoView({

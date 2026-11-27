@@ -19,7 +19,8 @@ const va: Dict = {
 		findStudio: "Com arribar a l'estudi",
 		openMenu: "Obri el menú",
 		language: "Idioma",
-		scrollDown: "Baixa"
+		scrollDown: "Baixa",
+		skip: "Bota al contingut"
 	},
 	menu: {
 		label: "Menú del lloc",

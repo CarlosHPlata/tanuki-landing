@@ -13,7 +13,7 @@ const { t } = useI18n(Astro);
 
     <div class="max-w-7xl mx-auto flex flex-wrap gap-8 items-stretch">
         <div class="flex-[1_1_360px] min-w-0 flex flex-col gap-7">
-            <span class="eyebrow">02 · 地図 · {t.nav.where}</span>
+            <span class="eyebrow">02 · <span lang="ja">地図</span> · {t.nav.where}</span>
             <h2 class="section-title">{t.place.town},<br /><span class="text-muted">Costa Blanca</span></h2>
             <div class="grid grid-cols-2 gap-6 pt-6 border-t border-line">
                 <address class="not-italic flex flex-col gap-2 text-base leading-normal text-muted">
@@ -37,7 +37,7 @@ const { t } = useI18n(Astro);
                 rel="noopener"
                 class="text-sm font-bold uppercase tracking-[0.16em] text-accent hover:text-paper transition-colors"
             >
-                {t.where.directions} →
+                {t.where.directions} <span aria-hidden="true">→</span>
             </a>
         </div>
 

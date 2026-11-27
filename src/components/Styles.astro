@@ -59,7 +59,7 @@ const styles = [
 	<div
 		class="max-w-7xl mx-auto px-[clamp(20px,5vw,64px)] pt-[clamp(80px,9vw,144px)] flex flex-col gap-4"
 	>
-		<span class="eyebrow">04 · 流派 · {t.nav.styles}</span>
+		<span class="eyebrow">04 · <span lang="ja">流派</span> · {t.nav.styles}</span>
 		<h2 class="section-title" set:html={t.styles.title} />
 	</div>
 
@@ -72,19 +72,20 @@ const styles = [
 					i > 0 && "border-t border-line",
 				]}
 			>
-				<div class="relative flex-[1_1_340px] min-w-0 flex flex-col gap-5">
+				<div class="relative flex-[1_1_340px] min-w-0 flex flex-col gap-5 [container-type:inline-size]">
 					<span
 						aria-hidden="true"
 						class="style-kanji kanji-outline absolute -left-3 -top-[90px] font-jp font-black text-[220px] leading-none select-none"
 					>
 						{s.kanji}
 					</span>
-					<span class="relative font-jp font-bold text-xl text-ember">{s.kanji}</span>
+					<span lang="ja" class="relative font-jp font-bold text-xl text-ember">{s.kanji}</span>
 					<h3
 						class:list={[
-							"style-name relative m-0 font-bold text-[clamp(56px,7.5vw,112px)] leading-[0.9] tracking-[-0.02em] uppercase",
+							"style-name relative m-0 font-bold leading-[0.9] tracking-[-0.02em] uppercase",
 							s.nameClass,
 						]}
+						style={`--word-em: ${(Math.max(...s.name.split(/\s+/).map((w) => w.length)) * 0.66).toFixed(2)}`}
 					>
 						{s.name}
 					</h3>
@@ -94,7 +95,7 @@ const styles = [
 						data-work-filter={s.id}
 						class="relative text-sm font-bold tracking-[0.16em] uppercase text-accent hover:text-paper transition-colors"
 					>
-						{s.link} →
+						{s.link} <span aria-hidden="true">→</span>
 					</a>
 				</div>
 				<div class:list={["style-collage flex-[1.5_1_460px] min-w-0 grid gap-4", s.grid]}>
@@ -121,3 +122,11 @@ const styles = [
 		))
 	}
 </section>
+
+<style>
+    /* The name keeps its display size, but shrinks when its longest word would not fit the column.
+       --word-em: the longest word's width in em, roughly 0.66em per uppercase letter in GTA bold. */
+    .style-name {
+        font-size: min(clamp(56px, 7.5vw, 112px), calc(100cqi / var(--word-em, 1)));
+    }
+</style>
