@@ -1,4 +1,5 @@
 ---
+import Garden from "@/components/Garden.astro";
 const filters = [
     { id: "all", label: "All" },
     { id: "irezumi", label: "Irezumi" },
@@ -26,7 +27,12 @@ const works: { label: string; style: string; height: number; src?: string; alt?:
 ];
 ---
 
-<section id="portfolio" class="bg-ink border-t border-line px-[clamp(20px,5vw,64px)] py-[clamp(80px,9vw,144px)]">
+<section id="portfolio" class="overflow-hidden isolate relative bg-ink border-t border-line px-[clamp(20px,5vw,64px)] py-[clamp(80px,9vw,144px)]">
+    <Garden seed={4} items={[
+		{ motif: "lily", side: "left", top: "10%", width: 380 },
+		{ motif: "lily", side: "right", top: "48%", width: 360, mobile: true },
+	]} />
+
     <div class="max-w-7xl mx-auto flex flex-col gap-10">
         <div class="flex flex-wrap gap-6 justify-between items-end">
             <div class="flex flex-col gap-4">

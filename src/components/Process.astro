@@ -1,4 +1,5 @@
 ---
+import Garden from "@/components/Garden.astro";
 const steps = [
     { number: "01", title: "Consult", text: "Send your idea, placement and references. We reply within [RESPONSE TIME] to talk size, style and budget." },
     { number: "02", title: "Design", text: "Your artist draws an original piece for your body. A [DEPOSIT] deposit locks in your date." },
@@ -7,7 +8,12 @@ const steps = [
 ];
 ---
 
-<section id="process" class="bg-panel border-t border-line px-[clamp(20px,5vw,64px)] py-[clamp(80px,9vw,144px)]">
+<section id="process" class="overflow-hidden isolate relative bg-panel border-t border-line px-[clamp(20px,5vw,64px)] py-[clamp(80px,9vw,144px)]">
+    <Garden seed={5} items={[
+		{ motif: "ginkgo", side: "left", top: "18%", width: 360, mobile: true },
+		{ motif: "lily", side: "right", top: "58%", width: 380 },
+	]} />
+
     <div class="max-w-7xl mx-auto flex flex-col gap-14">
         <div class="flex flex-col gap-4">
             <span class="eyebrow">04 · 流れ · Process</span>

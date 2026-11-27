@@ -1,11 +1,18 @@
 ---
-
+import Garden from "@/components/Garden.astro";
 ---
 
 <section
     id="outro"
-    class="relative overflow-hidden bg-ink text-center px-[clamp(20px,5vw,64px)] pt-[clamp(120px,12vw,200px)] pb-16"
+    class="isolate relative overflow-hidden bg-ink text-center px-[clamp(20px,5vw,64px)] pt-[clamp(120px,12vw,200px)] pb-16"
 >
+    <Garden seed={9} items={[
+		{ motif: "lily", side: "left", top: "14%", width: 400, mobile: true },
+		{ motif: "lily", side: "right", top: "18%", width: 400, mobile: true },
+		{ motif: "lily", side: "left", top: "66%", width: 380 },
+		{ motif: "lily", side: "right", top: "72%", width: 380 },
+	]} />
+
     <div
         id="outro-glow"
         aria-hidden="true"

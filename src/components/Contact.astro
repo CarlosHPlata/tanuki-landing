@@ -1,9 +1,15 @@
 ---
+import Garden from "@/components/Garden.astro";
 const styleOptions = ["Irezumi", "Blackwork", "Neo-trad / colour", "Flash piece", "Not sure yet"];
 const sizeOptions = ["Small · under 8 cm", "Medium · palm-sized", "Large · half sleeve +", "Full sleeve / back"];
 ---
 
-<section id="contact" class="bg-panel border-t border-line px-[clamp(20px,5vw,64px)] py-[clamp(80px,9vw,144px)]">
+<section id="contact" class="overflow-hidden isolate relative bg-panel border-t border-line px-[clamp(20px,5vw,64px)] py-[clamp(80px,9vw,144px)]">
+    <Garden seed={8} items={[
+		{ motif: "ginkgo", side: "right", top: "6%", width: 380, mobile: true },
+		{ motif: "lily", side: "left", top: "62%", width: 380 },
+	]} />
+
     <div class="max-w-7xl mx-auto flex flex-wrap gap-[clamp(40px,6vw,96px)]">
         <div class="flex-[1_1_340px] min-w-0 flex flex-col gap-7">
             <span class="eyebrow">07 · 予約 · Booking</span>

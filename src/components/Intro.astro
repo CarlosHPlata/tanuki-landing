@@ -1,17 +1,19 @@
 ---
-
+import Garden from "@/components/Garden.astro";
 ---
 
 <section
 	id="intro"
-	class="relative overflow-hidden bg-ink px-[clamp(20px,5vw,64px)] py-[clamp(96px,12vw,176px)]"
+	class="relative isolate overflow-hidden bg-ink px-[clamp(20px,5vw,64px)] py-[clamp(96px,12vw,176px)]"
 >
-	<span
-		id="intro-kanji"
-		aria-hidden="true"
-		class="kanji-outline absolute -right-[2vw] top-1/2 -translate-y-1/2 font-jp font-black text-[clamp(220px,34vw,520px)] leading-none select-none"
-		>永遠</span
-	>
+	<Garden
+		seed={1}
+		items={[
+			{ motif: "lily", side: "right", top: "8%", width: 380, mobile: true },
+			{ motif: "lily", side: "right", top: "34%", width: 380 },
+			{ motif: "ginkgo", side: "left", top: "62%", width: 340 },
+		]}
+	/>
 	<div class="relative max-w-7xl mx-auto flex flex-col gap-10">
 		<span class="text-sm tracking-[0.3em] uppercase text-muted">永遠 — forever</span>
 		<h2

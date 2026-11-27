@@ -1,0 +1,196 @@
+---
+import { lily, ginkgo } from "@/lib/garden";
+
+export interface GardenItem {
+    motif: "lily" | "ginkgo";
+    side: "left" | "right";
+    /** Distance from the top of the section, e.g. "40%" */
+    top: string;
+    /** Width on large screens, in px */
+    width?: number;
+    /** Show on phones (smaller and fainter) */
+    mobile?: boolean;
+}
+
+interface Props {
+    items: GardenItem[];
+    seed?: number;
+}
+
+const { items, seed = 1 } = Astro.props;
+const makers = { lily, ginkgo };
+const motifs = items.map((item, i) => {
+    const width = item.width ?? 320;
+    const art = makers[item.motif](seed * 97 + i * 31);
+    return { ...item, width, art };
+});
+---
+
+<div class="garden pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+    {
+        motifs.map((m) => (
+            <div
+                class:list={[
+                    "garden-motif absolute",
+                    `garden-${m.motif}`,
+                    m.side === "right" && "garden-right",
+                    !m.mobile && "max-md:hidden",
+                ]}
+                data-motif={m.motif}
+                style={{
+                    top: m.top,
+                    [m.side]: "-4vw",
+                    width: `clamp(${Math.round(m.width * 0.45)}px, ${(m.width / 17).toFixed(2)}vw, ${m.width}px)`,
+                }}
+            >
+                <svg viewBox={m.art.viewBox} class="w-full h-auto overflow-visible">
+                    <Fragment set:html={m.art.markup} />
+                </svg>
+            </div>
+        ))
+    }
+</div>
+
+<style is:global>
+    .garden-motif {
+        opacity: 0.9;
+    }
+    .garden-right > svg {
+        transform: scaleX(-1);
+    }
+    @media (max-width: 767px) {
+        .garden-motif {
+            opacity: 0.4;
+        }
+    }
+
+    /*
+     * Garden colours stay out of the interface palette (pink, ember, gold, paper):
+     * the lilies are a deep, cool crimson, darker than any text or button colour.
+     * The ginkgo keeps its autumn gold and amber, which belong to the sunset world.
+     */
+
+    /* 彼岸花 */
+    .lily-stem,
+    .lily-pedicels {
+        fill: none;
+        stroke: #6e1328;
+        stroke-width: 3;
+        stroke-linecap: round;
+    }
+    .lily-pedicels {
+        stroke-width: 2;
+    }
+    .lily-tepals {
+        fill: #a3163a;
+        stroke: #5c0a1e;
+        stroke-width: 1;
+        stroke-linejoin: round;
+    }
+    .lily-stamens {
+        fill: none;
+        stroke: #c42a4f;
+        stroke-width: 1.4;
+        stroke-linecap: round;
+    }
+    .lily-anthers {
+        fill: #b5a05a;
+    }
+
+    /* 銀杏 */
+    .ginkgo-twig {
+        fill: none;
+        stroke: #6b4a3a;
+        stroke-width: 4;
+        stroke-linecap: round;
+    }
+    .ginkgo-petiole {
+        fill: none;
+        stroke: #c98a2e;
+        stroke-width: 2;
+        stroke-linecap: round;
+    }
+    .ginkgo-fan {
+        stroke: #8a5a12;
+        stroke-width: 1;
+        stroke-linejoin: round;
+    }
+    .ginkgo-fan.tone-a {
+        fill: var(--color-gold);
+    }
+    .ginkgo-fan.tone-b {
+        fill: #f59a2b;
+    }
+    .ginkgo-veins {
+        fill: none;
+        stroke: rgb(11 10 12 / 0.25);
+        stroke-width: 0.8;
+    }
+</style>
+
+<script>
+    import { gsap } from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+    import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
+
+    gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin);
+
+    const mm = gsap.matchMedia();
+
+    // Reduced motion: the garden simply rests, fully grown.
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+        document.querySelectorAll<HTMLElement>(".garden-motif").forEach((motif) => {
+            if (!motif.offsetParent) return; // hidden on this screen size
+            const q = gsap.utils.selector(motif);
+            const pinnedContainer = motif.closest("#outro") ?? undefined;
+            const grow = (vars: Partial<ScrollTrigger.Vars> = {}) => ({
+                trigger: motif,
+                start: "top 95%",
+                end: "center 45%",
+                scrub: 1.5,
+                pinnedContainer,
+                ...vars,
+            });
+            const kind = motif.dataset.motif;
+
+            if (kind === "lily") {
+                // Stems rise from the edge, flowers open, stamens reach out last
+                gsap.set(q(".lily-stem, .lily-pedicels, .lily-stamens"), { drawSVG: "0%" });
+                gsap.set(q(".lily-anthers"), { opacity: 0 });
+                const flowers = q(".lily-flower");
+                flowers.forEach((f: SVGGElement) => {
+                    gsap.set(f.querySelector(".lily-tepals"), { scale: 0, rotate: -35, svgOrigin: f.dataset.origin });
+                });
+                gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: grow() })
+                    .from(q(".motif-root"), { x: -70, duration: 3, ease: "power2.out" }, 0)
+                    .to(q(".lily-stem"), { drawSVG: "100%", duration: 3 }, 0)
+                    .to(q(".lily-pedicels"), { drawSVG: "100%", duration: 0.8 }, 2.6)
+                    .to(q(".lily-tepals"), { scale: 1, rotate: 0, duration: 1.6, ease: "power2.out", stagger: 0.12 }, 3)
+                    .to(q(".lily-stamens"), { drawSVG: "100%", duration: 1.8, stagger: 0.1 }, 3.8)
+                    .to(q(".lily-anthers"), { opacity: 1, duration: 0.6, stagger: 0.1 }, 5.2);
+            }
+
+            if (kind === "ginkgo") {
+                // The twig reaches out, fans unfold, a few leaves let go
+                gsap.set(q(".ginkgo-twig"), { drawSVG: "0%" });
+                gsap.set(q(".ginkgo-leaf"), { scale: 0, rotate: -50, svgOrigin: "0 0" });
+                gsap.set(q(".ginkgo-fall"), { opacity: 0 });
+                gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: grow() })
+                    .from(q(".motif-root"), { x: -60, duration: 3, ease: "power2.out" }, 0)
+                    .to(q(".ginkgo-twig"), { drawSVG: "100%", duration: 2.4 }, 0)
+                    .to(q(".ginkgo-leaf"), { scale: 1, rotate: 0, duration: 1.2, ease: "back.out(1.6)", stagger: 0.28 }, 0.6)
+                    .to(q(".ginkgo-fall"), { opacity: 1, duration: 0.6 }, 2.8);
+                q(".ginkgo-fall").forEach((leaf: SVGGElement, i: number) => {
+                    const rot = Number(leaf.dataset.rot ?? 0);
+                    gsap.set(leaf, { rotate: rot, svgOrigin: "0 -50" });
+                    gsap.to(leaf, {
+                        keyframes: { y: [0, 90, 180, 280], x: [0, 26, -18, 12] },
+                        rotate: rot + 200 + i * 70,
+                        ease: "none",
+                        scrollTrigger: { trigger: motif, start: "center 70%", end: "bottom top", scrub: 2, pinnedContainer },
+                    });
+                });
+            }
+        });
+    });
+</script>

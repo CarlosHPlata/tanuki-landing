@@ -1,4 +1,5 @@
 ---
+import Garden from "@/components/Garden.astro";
 const styles = [
     {
         kanji: "刺青",
@@ -46,7 +47,14 @@ const styles = [
 ];
 ---
 
-<section id="styles" class="bg-ink border-t border-line">
+<section id="styles" class="overflow-hidden isolate relative bg-ink border-t border-line">
+    <Garden seed={3} items={[
+		{ motif: "lily", side: "left", top: "6%", width: 340, mobile: true },
+		{ motif: "lily", side: "right", top: "30%", width: 380 },
+		{ motif: "ginkgo", side: "left", top: "54%", width: 380, mobile: true },
+		{ motif: "lily", side: "right", top: "74%", width: 340 },
+	]} />
+
 	<div
 		class="max-w-7xl mx-auto px-[clamp(20px,5vw,64px)] pt-[clamp(80px,9vw,144px)] flex flex-col gap-4"
 	>
@@ -58,7 +66,7 @@ const styles = [
 		styles.map((s, i) => (
 			<article
 				class:list={[
-					"style-panel relative max-w-7xl mx-auto px-[clamp(20px,5vw,64px)] py-[clamp(64px,7vw,112px)] flex flex-wrap items-center gap-[clamp(32px,5vw,80px)] bg-ink",
+					"style-panel relative max-w-7xl mx-auto px-[clamp(20px,5vw,64px)] py-[clamp(64px,7vw,112px)] flex flex-wrap items-center gap-[clamp(32px,5vw,80px)]",
 					s.reverse && "flex-row-reverse",
 					i > 0 && "border-t border-line",
 				]}

@@ -191,6 +191,7 @@ import SideMenu from "@/components/SideMenu.astro";
 					end: "+=200%",
 					scrub: 2.5,
 					pin: true,
+					refreshPriority: 3, // measured first: everything below sits after its pin spacer
 				},
 			})
 				// The art settles while the mask closes around the tanuki
@@ -220,23 +221,13 @@ import SideMenu from "@/components/SideMenu.astro";
 				},
 			});
 
-			// ---------- Intro: headline rises line by line, kanji drifts ----------
+			// ---------- Intro: headline rises line by line ----------
 			gsap.from(".intro-line", {
 				yPercent: 110,
 				duration: 1.1,
 				ease: "expo.out",
 				stagger: 0.12,
 				scrollTrigger: { trigger: "#intro", start: "top 70%" },
-			});
-			gsap.to("#intro-kanji", {
-				yPercent: -40,
-				ease: "none",
-				scrollTrigger: {
-					trigger: "#intro",
-					start: "top bottom",
-					end: "bottom top",
-					scrub: 2,
-				},
 			});
 
 			// ---------- Styles: photos are uncovered and drift, names slide in ----------

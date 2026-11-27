@@ -1,4 +1,5 @@
 ---
+import Garden from "@/components/Garden.astro";
 // Pre-drawn designs, each tattooed once. Set `claimed: true` once one is taken.
 const flash = [
     { name: "Maneki tanuki", size: "~10 cm", kanji: "狸", price: "[PRICE]", claimed: false },
@@ -12,7 +13,12 @@ const flash = [
 ];
 ---
 
-<section id="flash" class="bg-ink border-t border-line px-[clamp(20px,5vw,64px)] py-[clamp(80px,9vw,144px)]">
+<section id="flash" class="overflow-hidden isolate relative bg-ink border-t border-line px-[clamp(20px,5vw,64px)] py-[clamp(80px,9vw,144px)]">
+    <Garden seed={6} items={[
+		{ motif: "lily", side: "right", top: "4%", width: 340, mobile: true },
+		{ motif: "ginkgo", side: "left", top: "56%", width: 360 },
+	]} />
+
     <div class="max-w-7xl mx-auto flex flex-col gap-10">
         <div class="flex flex-wrap gap-6 justify-between items-end">
             <div class="flex flex-col gap-4">

@@ -1,11 +1,16 @@
 ---
-
+import Garden from "@/components/Garden.astro";
 ---
 
 <section
 	id="who-we-are"
-	class="bg-ink border-t border-line px-[clamp(20px,5vw,64px)] py-[clamp(80px,9vw,144px)]"
+	class="overflow-hidden isolate relative bg-ink border-t border-line px-[clamp(20px,5vw,64px)] py-[clamp(80px,9vw,144px)]"
 >
+    <Garden seed={2} items={[
+		{ motif: "ginkgo", side: "right", top: "-2%", width: 360, mobile: true },
+		{ motif: "lily", side: "left", top: "68%", width: 380 },
+	]} />
+
 	<div class="max-w-7xl mx-auto flex flex-wrap items-center gap-[clamp(40px,6vw,96px)]">
 		<div
 			id="who-photo"
