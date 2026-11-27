@@ -90,6 +90,7 @@ const styles = [
 					<p class="relative m-0 text-[19px] leading-[1.65] text-muted max-w-[42ch]">{s.text}</p>
 					<a
 						href="#portfolio"
+						data-work-filter={s.name.toLowerCase().replace(/[^a-z]/g, "")}
 						class="relative text-sm font-bold tracking-[0.16em] uppercase text-accent hover:text-paper transition-colors"
 					>
 						{s.link} →
