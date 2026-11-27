@@ -3,16 +3,15 @@ import Layout from "@/layouts/Layout.astro";
 import HeroKeyBackground from "@/assets/hero-key-background.webp";
 import HeroKeyBackgroundMobile from "@/assets/hero-key-background-mobile.webp";
 import Logo from "@/assets/tanuki_logo.svg";
-import Intro from "@/components/Intro.astro";
 import WhoWeAre from "@/components/WhoWeAre.astro";
 import Styles from "@/components/Styles.astro";
 import Portfolio from "@/components/Portfolio.astro";
 import Process from "@/components/Process.astro";
 import Flash from "@/components/Flash.astro";
 import WhereWeAre from "@/components/WhereWeAre.astro";
-import Contact from "@/components/Contact.astro";
 import Outro from "@/components/Outro.astro";
 import SideMenu from "@/components/SideMenu.astro";
+import InstagramIcon from "@/components/InstagramIcon.astro";
 ---
 
 <Layout>
@@ -28,11 +27,40 @@ import SideMenu from "@/components/SideMenu.astro";
 				class="size-6 hover:text-accent transition-colors cursor-pointer opacity-0"
 			/>
 		</div>
-		<div class="flex items-center gap-4 pointer-events-auto">
+		<div class="flex items-center gap-2 sm:gap-4 pointer-events-auto">
+			<!-- TODO: point at the studio's map location -->
 			<a
-				href="#contact"
-				class="btn-paper min-h-11 px-[22px] text-sm tracking-[0.14em]"
-				>Book</a
+				href="#where-are-we"
+				class="flex items-center justify-center size-11 hover:text-accent transition-colors"
+				aria-label="Find the studio"
+			>
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					fill="none"
+					viewBox="0 0 24 24"
+					stroke-width="1.5"
+					stroke="currentColor"
+					class="size-7"
+					aria-hidden="true"
+				>
+					<path
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"></path>
+					<path
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"
+					></path>
+				</svg>
+			</a>
+			<a
+				href="https://instagram.com"
+				target="_blank"
+				rel="noopener"
+				aria-label="Book on Instagram"
+				class="btn-paper min-h-11 gap-2 pl-4 pr-[22px] text-sm tracking-[0.14em]"
+				><InstagramIcon class="size-5" />Book</a
 			>
 			<button
 				id="menu-button"
@@ -126,14 +154,12 @@ import SideMenu from "@/components/SideMenu.astro";
 	</div>
 
 	<main class="relative z-30 bg-ink">
-		<Intro />
 		<WhoWeAre />
-		<Styles />
+		<WhereWeAre />
 		<Portfolio />
+		<Styles />
 		<Process />
 		<Flash />
-		<WhereWeAre />
-		<Contact />
 		<Outro />
 	</main>
 </Layout>
@@ -219,15 +245,6 @@ import SideMenu from "@/components/SideMenu.astro";
 					end: "bottom top",
 					scrub: 2,
 				},
-			});
-
-			// ---------- Intro: headline rises line by line ----------
-			gsap.from(".intro-line", {
-				yPercent: 110,
-				duration: 1.1,
-				ease: "expo.out",
-				stagger: 0.12,
-				scrollTrigger: { trigger: "#intro", start: "top 70%" },
 			});
 
 			// ---------- Styles: photos are uncovered and drift, names slide in ----------

@@ -1,16 +1,17 @@
 ---
 import Garden from "@/components/Garden.astro";
+import InstagramIcon from "@/components/InstagramIcon.astro";
 const filters = [
     { id: "all", label: "All" },
-    { id: "irezumi", label: "Irezumi" },
-    { id: "blackwork", label: "Blackwork" },
-    { id: "neotrad", label: "Neo-trad" },
+    { id: "anime", label: "Anime" },
+    { id: "neotraditional", label: "Neo traditional" },
+    { id: "otherworks", label: "Other works" },
 ];
 
 const styleNames: Record<string, string> = {
-    irezumi: "Irezumi",
-    blackwork: "Blackwork",
-    neotrad: "Neo-trad",
+    anime: "Anime",
+    neotraditional: "Neo traditional",
+    otherworks: "Other works",
 };
 
 // Each piece can carry a fresh photo, a healed one, or both (the large view then offers a switch).
@@ -19,15 +20,15 @@ const styleNames: Record<string, string> = {
 type Photo = { src?: string; alt?: string; focus?: string };
 type Work = { label: string; style: string; placement?: string; artist?: string; fresh?: Photo; healed?: Photo };
 const works: Work[] = [
-    { label: "[Koi sleeve]", style: "irezumi", placement: "[Placement]", artist: "[Artist]", fresh: {}, healed: {} },
-    { label: "[Ornamental hand]", style: "blackwork", placement: "[Placement]", artist: "[Artist]", healed: {} },
-    { label: "[Neon tiger]", style: "neotrad", placement: "[Placement]", artist: "[Artist]", fresh: {} },
-    { label: "[Hannya back piece]", style: "irezumi", placement: "[Placement]", artist: "[Artist]", fresh: {}, healed: {} },
-    { label: "[Dotwork mandala]", style: "blackwork", placement: "[Placement]", artist: "[Artist]", healed: {} },
-    { label: "[Rose & dagger]", style: "neotrad", placement: "[Placement]", artist: "[Artist]", fresh: {} },
-    { label: "[Wave chest panel]", style: "irezumi", placement: "[Placement]", artist: "[Artist]", healed: {} },
-    { label: "[Geometric calf]", style: "blackwork", placement: "[Placement]", artist: "[Artist]", fresh: {}, healed: {} },
-    { label: "[Maneki tanuki]", style: "neotrad", placement: "[Placement]", artist: "[Artist]", fresh: {} },
+    { label: "[Anime piece 1]", style: "anime", placement: "[Placement]", artist: "[Artist]", fresh: {}, healed: {} },
+    { label: "[Other work 1]", style: "otherworks", placement: "[Placement]", artist: "[Artist]", healed: {} },
+    { label: "[Neo traditional piece 1]", style: "neotraditional", placement: "[Placement]", artist: "[Artist]", fresh: {} },
+    { label: "[Anime piece 2]", style: "anime", placement: "[Placement]", artist: "[Artist]", fresh: {}, healed: {} },
+    { label: "[Other work 2]", style: "otherworks", placement: "[Placement]", artist: "[Artist]", healed: {} },
+    { label: "[Neo traditional piece 2]", style: "neotraditional", placement: "[Placement]", artist: "[Artist]", fresh: {} },
+    { label: "[Anime piece 3]", style: "anime", placement: "[Placement]", artist: "[Artist]", healed: {} },
+    { label: "[Other work 3]", style: "otherworks", placement: "[Placement]", artist: "[Artist]", fresh: {}, healed: {} },
+    { label: "[Neo traditional piece 3]", style: "neotraditional", placement: "[Placement]", artist: "[Artist]", fresh: {} },
 ];
 
 for (const w of works) {
@@ -136,16 +137,13 @@ const scatter = (i: number) =>
                     }
                     </div>
                     <div class="works-end">
-                        <a href="#contact" class="btn-paper min-h-12 px-7 text-sm tracking-[0.16em] whitespace-nowrap">
-                            Book a consult
-                        </a>
                         <a
                             href="https://instagram.com"
                             target="_blank"
                             rel="noopener"
-                            class="inline-flex items-center min-h-12 px-7 bg-ink border border-paper rounded-full text-sm font-bold tracking-[0.16em] uppercase whitespace-nowrap hover:bg-paper hover:text-ink transition-colors"
+                            class="btn-paper min-h-12 gap-2.5 px-7 text-sm tracking-[0.16em] whitespace-nowrap"
                         >
-                            More on Instagram →
+                            <InstagramIcon class="size-5" />Book on Instagram
                         </a>
                     </div>
                 </div>
@@ -914,7 +912,7 @@ const scatter = (i: number) =>
         view.addEventListener(type, (event) => event.preventDefault(), { passive: false });
     }
 
-    // "See irezumi work" and friends elsewhere on the page arrive with their style already picked
+    // "See anime work" and friends elsewhere on the page arrive with their style already picked
     document.addEventListener("click", (event) => {
         const link = (event.target as HTMLElement).closest<HTMLElement>("[data-work-filter]");
         if (link?.dataset.workFilter) applyFilter(link.dataset.workFilter, false);
