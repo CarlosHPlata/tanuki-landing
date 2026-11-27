@@ -4,7 +4,8 @@ const no: Dict = {
 	place: {
 		town: "La Nucía",
 		province: "Alicante",
-		country: "Spania"
+		country: "Spania",
+		street: "Carrer Alacant, 2B · 03530"
 	},
 	nav: {
 		who: "Om oss",
@@ -32,19 +33,22 @@ const no: Dict = {
 		nowInstagram: "Bestill nå på Instagram"
 	},
 	who: {
-		title: "Vi er <span class=\"text-accent\">Tanuki</span>",
-		p1: "I japansk folketro er tanukien en hamskifter – en luring som skifter ham når den vil. Det er jobben vår. Vi tar historien du kommer med og gir den ny hud, én strek om gangen.",
-		p2: "Studioet vårt i La Nucía er et fristed for personlig uttrykk. Hver strek, hver skygge og hver dråpe blekk vitner om vår besettelse for et håndverk som varer evig.",
-		years: "År i faget",
-		artists: "Faste tatovører",
-		pieces: "Tilhelede tatoveringer"
+		title: "Hei, jeg er <span class=\"text-accent\">Nahuel</span>",
+		p1: "I japansk folketro er tanukien en hamskifter og en luring som skifter hud når den vil. Det er jobben min også: jeg tar historien du kommer med og gir den ny hud, én strek om gangen, med omtanke og litt kløkt.",
+		p2: "Jeg har tatovert i over ti år, og japansk kultur har vært med meg fra starten. Jeg begynte i Argentina og har siden tatovert i Amerika og Europa, som gjesteartist i studioer i Barcelona, Madrid, Stockholm og England og på tatoveringskonvensjoner. Tanuki er mitt eget studio i La Nucía, åpnet i februar 2026: anime, japansk neo traditional og farger, tatt på alvor, men aldri for høytidelig.",
+		years: "År med tatovering",
+		artists: "Fast artist",
+		pieces: "Verk laget"
 	},
 	where: {
 		studio: "Studio",
 		hours: "Åpningstider",
-		weekdays: "Tir–fre",
+		weekdays: "Man–fre",
+		weekdayHours: "10:00–13:00 · 17:00–20:00",
 		saturday: "Lør",
-		appointment: "Kun etter avtale",
+		saturdayHours: "10:00–13:00",
+		note: "Tidene kan variere, sjekk kartet først.",
+		appointment: "Tatoveringer bestilles etter avtale, alle dager",
 		directions: "Veibeskrivelse"
 	},
 	works: {
@@ -65,21 +69,21 @@ const no: Dict = {
 		close: "Lukk"
 	},
 	styles: {
-		title: "Tre måter<br />å bære den på",
+		title: "Tre stiler<br />å bære",
 		items: {
 			anime: {
 				name: "Anime",
-				text: "Figurer og scener fra seriene du vokste opp med. Rene streker, trofaste farger og ruter komponert for å sitte riktig på kroppen.",
+				text: "Figurer og scener fra seriene du vokste opp med, med rene streker, trofaste farger og komposisjoner som sitter naturlig på kroppen.",
 				link: "Se animearbeider"
 			},
 			neotraditional: {
 				name: "Neo traditional",
-				text: "Kraftige konturer, mettede farger og litt Vice City i hvert motiv. Tigre, roser, dolker og tanuki – skrudd opp til neon.",
+				text: "Kraftige konturer, mettede farger og japanske klassikere som tanuki, koi, tigre og peoner, litt lenger enn tradisjonen tør.",
 				link: "Se neo traditional-arbeider"
 			},
 			otherworks: {
 				name: "Andre arbeider",
-				text: "Alt som ikke passer inn under en merkelapp: blackwork, fine line, lettering og unike ideer. Ta med konseptet, så finner vi stilen som bærer det.",
+				text: "Alt som ikke passer under en merkelapp: fargerike motiver, egne ideer og det du har i tankene. Ta med konseptet, så finner vi stilen som bærer det.",
 				link: "Se andre arbeider"
 			}
 		}
@@ -89,19 +93,19 @@ const no: Dict = {
 		steps: [
 			{
 				title: "Konsultasjon",
-				text: "Send oss ideen, plasseringen og referansene dine. Vi svarer innen [RESPONSE TIME] for å snakke om størrelse, stil og budsjett."
+				text: "Send ideen, plasseringen og referansene dine. Jeg svarer innen 5 timer for å snakke om størrelse, stil og budsjett."
 			},
 			{
 				title: "Design",
-				text: "Tatovøren din tegner et originalt motiv til kroppen din. Et depositum på [DEPOSIT] sikrer datoen din."
+				text: "Jeg tegner et originalmotiv laget for kroppen din. Et depositum på halve prisen sikrer datoen din. Prisen avhenger av størrelse, plassering, design og kompleksitet, så hvert tilbud er personlig."
 			},
 			{
 				title: "Økt",
-				text: "Stensil, siste justeringer og så blekk. Større arbeider deles opp i flere økter, slik at du får tilhele imellom."
+				text: "Stensil, siste justeringer og så blekk. Store motiver deles opp i flere økter, slik at huden får hele mellom dem."
 			},
 			{
 				title: "Tilheling",
-				text: "Du går herfra med råd om etterbehandling og en gratis kontroll for oppfriskning etter [TOUCH-UP WINDOW]."
+				text: "Du går herfra med råd om etterbehandling, så motivet får leve godt og holde seg skarpt."
 			}
 		]
 	},
@@ -121,6 +125,7 @@ const no: Dict = {
 		]
 	},
 	outro: {
+		headline: "Ditt neste motiv<br />starter her",
 		nowBooking: "Vi tar imot bestillinger",
 		social: "Sosiale medier"
 	}

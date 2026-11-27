@@ -4,7 +4,8 @@ const de: Dict = {
 	place: {
 		town: "La Nucía",
 		province: "Alicante",
-		country: "Spanien"
+		country: "Spanien",
+		street: "Carrer Alacant, 2B · 03530"
 	},
 	nav: {
 		who: "Über uns",
@@ -32,19 +33,22 @@ const de: Dict = {
 		nowInstagram: "Jetzt über Instagram buchen"
 	},
 	who: {
-		title: "Wir sind <span class=\"text-accent\">Tanuki</span>",
-		p1: "In der japanischen Folklore ist der Tanuki ein Gestaltwandler – ein Schelm, der seine Haut nach Belieben wechselt. Genau das ist unser Job. Wir nehmen die Geschichte, die du mitbringst, und geben ihr eine neue Haut, Linie für Linie.",
-		p2: "Unser Studio in La Nucía ist ein Rückzugsort für Selbstausdruck. Jede Linie, jede Schattierung und jeder Tropfen Tinte zeugt von unserer Besessenheit für ein Handwerk, das für immer bleibt.",
+		title: "Hi, ich bin <span class=\"text-accent\">Nahuel</span>",
+		p1: "In der japanischen Folklore ist der Tanuki ein Gestaltwandler und Schelm, der seine Haut wechselt, wie es ihm gefällt. Das ist auch mein Job: Ich nehme die Geschichte, die du mitbringst, und gebe ihr eine neue Haut, Linie für Linie, mit viel Sorgfalt und einer Prise Schalk.",
+		p2: "Ich tätowiere seit über zehn Jahren, und die japanische Kultur begleitet mich von Anfang an. Angefangen habe ich in Argentinien, seitdem habe ich in Amerika und Europa tätowiert, als Gastartist in Studios in Barcelona, Madrid, Stockholm und England und auf Tattoo-Conventions. Tanuki ist mein eigenes Studio in La Nucía, seit Februar 2026 geöffnet: Anime, japanischer Neo Traditional und Farbe, ernst genommen, aber nie zu ernst.",
 		years: "Jahre Erfahrung",
-		artists: "Resident Artists",
-		pieces: "Verheilte Tattoos"
+		artists: "Resident Artist",
+		pieces: "Arbeiten geschaffen"
 	},
 	where: {
 		studio: "Studio",
 		hours: "Öffnungszeiten",
-		weekdays: "Di–Fr",
+		weekdays: "Mo–Fr",
+		weekdayHours: "10:00–13:00 · 17:00–20:00",
 		saturday: "Sa",
-		appointment: "Nur nach Termin",
+		saturdayHours: "10:00–13:00",
+		note: "Zeiten können variieren, prüf vorher die Karte.",
+		appointment: "Sitzungen nach Terminplan, an jedem Tag",
 		directions: "Route planen"
 	},
 	works: {
@@ -65,21 +69,21 @@ const de: Dict = {
 		close: "Schließen"
 	},
 	styles: {
-		title: "Drei Arten,<br />es zu tragen",
+		title: "Drei Stile,<br />zum Tragen",
 		items: {
 			anime: {
 				name: "Anime",
-				text: "Figuren und Szenen aus den Serien, mit denen du aufgewachsen bist. Saubere Linien, originalgetreue Farben und Panels, die so komponiert sind, dass sie am Körper richtig sitzen.",
+				text: "Figuren und Szenen aus den Serien, mit denen du aufgewachsen bist, mit klaren Linien, treuen Farben und Kompositionen, die natürlich auf dem Körper sitzen.",
 				link: "Anime-Arbeiten ansehen"
 			},
 			neotraditional: {
 				name: "Neo Traditional",
-				text: "Kräftige Outlines, satte Farben und ein bisschen Vice City in jedem Motiv. Tiger, Rosen, Dolche und Tanuki – aufgedreht bis Neon.",
+				text: "Kräftige Outlines, satte Farben und japanische Klassiker wie Tanuki, Koi, Tiger und Pfingstrosen, ein Stück weiter, als die Tradition sich traut.",
 				link: "Neo-Traditional-Arbeiten ansehen"
 			},
 			otherworks: {
 				name: "Weitere Arbeiten",
-				text: "Alles, was in keine Schublade passt: Blackwork, Fine Line, Lettering und einmalige Ideen. Bring das Konzept mit, wir finden den Stil, der es trägt.",
+				text: "Alles, was in kein Schema passt: farbige Motive, eigene Ideen und was du im Kopf hast. Bring das Konzept mit, dann finden wir den Stil, der es trägt.",
 				link: "Weitere Arbeiten ansehen"
 			}
 		}
@@ -89,19 +93,19 @@ const de: Dict = {
 		steps: [
 			{
 				title: "Beratung",
-				text: "Schick uns deine Idee, die Körperstelle und Referenzen. Wir melden uns innerhalb von [RESPONSE TIME], um über Größe, Stil und Budget zu sprechen."
+				text: "Schick mir deine Idee, die Körperstelle und Referenzen. Ich melde mich innerhalb von 5 Stunden, um über Größe, Stil und Budget zu sprechen."
 			},
 			{
 				title: "Entwurf",
-				text: "Dein Artist zeichnet ein Originalmotiv für deinen Körper. Eine Anzahlung von [DEPOSIT] sichert deinen Termin."
+				text: "Ich zeichne ein Originalmotiv, das auf deinen Körper zugeschnitten ist. Eine Anzahlung von der Hälfte des Preises sichert deinen Termin. Der Preis hängt von Größe, Stelle, Design und Komplexität ab, deshalb ist jedes Angebot persönlich."
 			},
 			{
 				title: "Sitzung",
-				text: "Stencil, letzte Anpassungen, dann Tinte. Große Arbeiten verteilen wir auf mehrere Sitzungen, damit du dazwischen heilen kannst."
+				text: "Stencil, letzte Anpassungen, dann Tinte. Große Motive verteilen wir auf mehrere Sitzungen, damit deine Haut dazwischen heilen kann."
 			},
 			{
 				title: "Heilung",
-				text: "Du gehst mit einer Pflegeanleitung und einem kostenlosen Nachstech-Check nach [TOUCH-UP WINDOW]."
+				text: "Du gehst mit einer Pflegeanleitung, damit dein Motiv gut verheilt und scharf bleibt."
 			}
 		]
 	},
@@ -121,6 +125,7 @@ const de: Dict = {
 		]
 	},
 	outro: {
+		headline: "Dein nächstes Motiv<br />beginnt hier",
 		nowBooking: "Termine frei",
 		social: "Social Media"
 	}

@@ -4,7 +4,8 @@ const en: Dict = {
 	place: {
 		town: "La Nucía",
 		province: "Alicante",
-		country: "Spain"
+		country: "Spain",
+		street: "Carrer Alacant, 2B · 03530"
 	},
 	nav: {
 		who: "Who we are",
@@ -32,19 +33,22 @@ const en: Dict = {
 		nowInstagram: "Book now on Instagram"
 	},
 	who: {
-		title: "We are <span class=\"text-accent\">Tanuki</span>",
-		p1: "In Japanese folklore the tanuki is a shapeshifter — a trickster who changes skin at will. That's the job. We take the story you bring us and give it a new skin, one line at a time.",
-		p2: "Our studio in La Nucía is a sanctuary for self-expression. Every line, every shade, every drop of ink is a testament to our obsession with the permanent craft.",
-		years: "Years inking",
-		artists: "Resident artists",
-		pieces: "Pieces healed"
+		title: "Hi, I'm <span class=\"text-accent\">Nahuel</span>",
+		p1: "In Japanese folklore the tanuki is a shapeshifter and trickster who changes skin at will. That's my job too: I take the story you bring me and give it a new skin, one line at a time, with care and a bit of mischief.",
+		p2: "I've been tattooing for over ten years, and Japanese culture has been with me from the start. I began in Argentina and have since tattooed across America and Europe, guesting in studios in Barcelona, Madrid, Stockholm and England and at tattoo conventions. Tanuki is my own studio in La Nucía, open since February 2026: anime, Japanese neo traditional and colourful work, taken seriously but never too seriously.",
+		years: "Years tattooing",
+		artists: "Resident artist",
+		pieces: "Works created"
 	},
 	where: {
 		studio: "Studio",
 		hours: "Hours",
-		weekdays: "Tue–Fri",
+		weekdays: "Mon–Fri",
+		weekdayHours: "10:00–13:00 · 17:00–20:00",
 		saturday: "Sat",
-		appointment: "By appointment",
+		saturdayHours: "10:00–13:00",
+		note: "Times may vary, so check the map first.",
+		appointment: "Tattoo sessions booked by agenda, any day",
 		directions: "Get directions"
 	},
 	works: {
@@ -65,21 +69,21 @@ const en: Dict = {
 		close: "Close"
 	},
 	styles: {
-		title: "Three ways<br />to wear it",
+		title: "Three styles<br />to wear it",
 		items: {
 			anime: {
 				name: "Anime",
-				text: "Characters and scenes from the series you grew up with. Clean linework, faithful colour and panels composed to sit right on the body.",
+				text: "Characters and scenes from the series you grew up with, with clean linework, faithful colour and compositions made to sit naturally on the body.",
 				link: "See anime work"
 			},
 			neotraditional: {
 				name: "Neo traditional",
-				text: "Heavy outlines, saturated colour, a little Vice City in every piece. Tigers, roses, daggers and tanuki — turned up to neon.",
+				text: "Bold outlines, rich colour and Japanese classics like tanuki, koi, tigers and peonies, pushed a little further than tradition would dare.",
 				link: "See neo traditional work"
 			},
 			otherworks: {
 				name: "Other works",
-				text: "Everything that doesn't fit a label: blackwork, fine line, lettering and one-off ideas. Bring the concept and we'll find the style that carries it.",
+				text: "Everything that doesn't fit a label: colourful pieces, your own ideas and whatever you have in mind. Bring the concept and we'll find the style that carries it.",
 				link: "See other works"
 			}
 		}
@@ -89,19 +93,19 @@ const en: Dict = {
 		steps: [
 			{
 				title: "Consult",
-				text: "Send your idea, placement and references. We reply within [RESPONSE TIME] to talk size, style and budget."
+				text: "Send your idea, placement and references. I reply within 5 hours to talk size, style and budget."
 			},
 			{
 				title: "Design",
-				text: "Your artist draws an original piece for your body. A [DEPOSIT] deposit locks in your date."
+				text: "I draw an original piece made for your body. A deposit of half the price locks in your date. Prices depend on size, placement, design and complexity, so every quote is personal."
 			},
 			{
 				title: "Session",
-				text: "Stencil, final tweaks, then ink. Large work is split across sessions so you heal between them."
+				text: "Stencil, final tweaks, then ink. Large pieces are split across sessions so your skin can heal in between."
 			},
 			{
 				title: "Heal",
-				text: "You leave with aftercare instructions and a free touch-up check at [TOUCH-UP WINDOW]."
+				text: "You leave with aftercare instructions to help your piece heal well and stay sharp."
 			}
 		]
 	},
@@ -121,6 +125,7 @@ const en: Dict = {
 		]
 	},
 	outro: {
+		headline: "Your next piece<br />starts here",
 		nowBooking: "Now booking",
 		social: "Social"
 	}

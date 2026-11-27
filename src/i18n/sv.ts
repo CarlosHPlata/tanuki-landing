@@ -4,7 +4,8 @@ const sv: Dict = {
 	place: {
 		town: "La Nucía",
 		province: "Alicante",
-		country: "Spanien"
+		country: "Spanien",
+		street: "Carrer Alacant, 2B · 03530"
 	},
 	nav: {
 		who: "Om oss",
@@ -32,19 +33,22 @@ const sv: Dict = {
 		nowInstagram: "Boka nu via Instagram"
 	},
 	who: {
-		title: "Vi är <span class=\"text-accent\">Tanuki</span>",
-		p1: "I japansk folktro är tanukin en hamnskiftare – en skojare som byter skinn när den vill. Det är vårt jobb. Vi tar berättelsen du kommer med och ger den ett nytt skinn, en linje i taget.",
-		p2: "Vår studio i La Nucía är en fristad för personligt uttryck. Varje linje, varje skuggning och varje droppe bläck vittnar om vår besatthet av ett hantverk som varar för alltid.",
-		years: "År i branschen",
-		artists: "Fasta tatuerare",
-		pieces: "Läkta tatueringar"
+		title: "Hej, jag är <span class=\"text-accent\">Nahuel</span>",
+		p1: "I japansk folktro är tanukin en hamnskiftare och skojare som byter skinn när den vill. Det är min roll också: jag tar historien du kommer med och ger den ett nytt skinn, en linje i taget, med omsorg och lite lurighet.",
+		p2: "Jag har tatuerat i över tio år och japansk kultur har följt mig från början. Jag började i Argentina och har sedan tatuerat i Amerika och Europa, som gästartist i studior i Barcelona, Madrid, Stockholm och England och på tatueringskonventioner. Tanuki är min egen studio i La Nucía, öppen sedan februari 2026: anime, japansk neo traditional och färg, tagna på allvar men aldrig för allvarligt.",
+		years: "År som tatuerare",
+		artists: "Fast artist",
+		pieces: "Verk skapade"
 	},
 	where: {
 		studio: "Studio",
 		hours: "Öppettider",
-		weekdays: "Tis–fre",
+		weekdays: "Mån–fre",
+		weekdayHours: "10:00–13:00 · 17:00–20:00",
 		saturday: "Lör",
-		appointment: "Endast tidsbokning",
+		saturdayHours: "10:00–13:00",
+		note: "Tiderna kan variera, kolla kartan först.",
+		appointment: "Tatueringar bokas efter agenda, valfri dag",
 		directions: "Vägbeskrivning"
 	},
 	works: {
@@ -65,21 +69,21 @@ const sv: Dict = {
 		close: "Stäng"
 	},
 	styles: {
-		title: "Tre sätt<br />att bära den",
+		title: "Tre stilar<br />att bära",
 		items: {
 			anime: {
 				name: "Anime",
-				text: "Karaktärer och scener från serierna du växte upp med. Rena linjer, trogna färger och rutor komponerade för att sitta rätt på kroppen.",
+				text: "Karaktärer och scener från serierna du växte upp med, med rena linjer, trogna färger och kompositioner som sitter naturligt på kroppen.",
 				link: "Se animearbeten"
 			},
 			neotraditional: {
 				name: "Neo traditional",
-				text: "Kraftiga konturer, mättade färger och lite Vice City i varje motiv. Tigrar, rosor, dolkar och tanuki – uppskruvat till neon.",
+				text: "Kraftiga konturer, mättade färger och japanska klassiker som tanuki, koi, tigrar och pioner, lite längre än traditionen vågar.",
 				link: "Se neo traditional-arbeten"
 			},
 			otherworks: {
 				name: "Övriga verk",
-				text: "Allt som inte passar under en etikett: blackwork, fine line, lettering och unika idéer. Ta med konceptet, så hittar vi stilen som bär det.",
+				text: "Allt som inte passar under en etikett: färgglada motiv, egna idéer och det du har i tankarna. Ta med konceptet, så hittar vi stilen som bär det.",
 				link: "Se övriga verk"
 			}
 		}
@@ -89,19 +93,19 @@ const sv: Dict = {
 		steps: [
 			{
 				title: "Konsultation",
-				text: "Skicka din idé, placering och referenser. Vi svarar inom [RESPONSE TIME] för att prata storlek, stil och budget."
+				text: "Skicka din idé, placering och referenser. Jag svarar inom 5 timmar för att prata storlek, stil och budget."
 			},
 			{
 				title: "Design",
-				text: "Din tatuerare ritar ett originalmotiv för din kropp. En deposition på [DEPOSIT] säkrar ditt datum."
+				text: "Jag ritar ett originalmotiv anpassat för din kropp. En deposition på halva priset säkrar ditt datum. Priset beror på storlek, placering, design och komplexitet, så varje offert är personlig."
 			},
 			{
 				title: "Session",
-				text: "Stencil, sista justeringarna och sedan bläck. Större arbeten delas upp på flera sessioner så att du hinner läka emellan."
+				text: "Stencil, sista justeringarna och sedan bläck. Stora motiv delas upp på flera sessioner så att huden hinner läka emellan."
 			},
 			{
 				title: "Läkning",
-				text: "Du går härifrån med eftervårdsråd och en kostnadsfri kontroll för bättring efter [TOUCH-UP WINDOW]."
+				text: "Du går härifrån med eftervårdsråd som hjälper ditt motiv att läka fint och hålla sig skarpt."
 			}
 		]
 	},
@@ -121,6 +125,7 @@ const sv: Dict = {
 		]
 	},
 	outro: {
+		headline: "Ditt nästa motiv<br />börjar här",
 		nowBooking: "Nu bokar vi",
 		social: "Sociala medier"
 	}

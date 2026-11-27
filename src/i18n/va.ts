@@ -4,7 +4,8 @@ const va: Dict = {
 	place: {
 		town: "La Nucia",
 		province: "Alacant",
-		country: "Espanya"
+		country: "Espanya",
+		street: "Carrer Alacant, 2B · 03530"
 	},
 	nav: {
 		who: "Qui som",
@@ -32,19 +33,22 @@ const va: Dict = {
 		nowInstagram: "Reserva ja per Instagram"
 	},
 	who: {
-		title: "Som <span class=\"text-accent\">Tanuki</span>",
-		p1: "En el folklore japonés, el tanuki és un canviaformes: un entabanador que muda de pell quan vol. Eixe és el nostre ofici. Agafem la història que ens portes i li donem una pell nova, línia a línia.",
-		p2: "El nostre estudi a la Nucia és un refugi per a l'expressió personal. Cada línia, cada ombra i cada gota de tinta donen fe de la nostra obsessió per un ofici que és per a sempre.",
+		title: "Hola, sóc <span class=\"text-accent\">Nahuel</span>",
+		p1: "En el folklore japonès, el tanuki és un canviaformes i un entabanador que canvia de pell quan vol. Eixe també és el meu ofici: agafe la història que em portes i li done una pell nova, línia a línia, amb cura i una miqueta de picardia.",
+		p2: "Tatue des de fa més de deu anys i la cultura japonesa m'acompanya des del principi. Vaig començar a l'Argentina i des de llavors he tatuat a Amèrica i Europa, com a artista convidat en estudis de Barcelona, Madrid, Estocolm i Anglaterra i en convencions de tatuatge. Tanuki és el meu estudi a la Nucia, obert des de febrer de 2026: anime, neo tradicional japonès i color, presos seriosament però mai massa seriosament.",
 		years: "Anys tatuant",
-		artists: "Artistes residents",
-		pieces: "Peces curades"
+		artists: "Artista resident",
+		pieces: "Treballs creats"
 	},
 	where: {
 		studio: "Estudi",
 		hours: "Horari",
-		weekdays: "Dt–Dv",
+		weekdays: "Dl–Dv",
+		weekdayHours: "10:00–13:00 · 17:00–20:00",
 		saturday: "Ds",
-		appointment: "Amb cita prèvia",
+		saturdayHours: "10:00–13:00",
+		note: "Els horaris poden variar, consulta el mapa abans de vindre.",
+		appointment: "Sessions segons agenda, qualsevol dia",
 		directions: "Com arribar"
 	},
 	works: {
@@ -65,21 +69,21 @@ const va: Dict = {
 		close: "Tanca"
 	},
 	styles: {
-		title: "Tres maneres<br />de portar-lo",
+		title: "Tres estils<br />per a portar-lo",
 		items: {
 			anime: {
 				name: "Anime",
-				text: "Personatges i escenes de les sèries amb què vas créixer. Línia neta, color fidel i vinyetes compostes per a encaixar en el cos.",
+				text: "Personatges i escenes de les sèries amb què vas créixer, amb línia neta, color fidel i composicions pensades per a encaixar en el cos.",
 				link: "Mira els treballs d'anime"
 			},
 			neotraditional: {
 				name: "Neo tradicional",
-				text: "Contorns gruixuts, color saturat i un poc de Vice City en cada peça. Tigres, roses, dagues i tanukis, pujats a neó.",
+				text: "Contorns marcats, color intens i motius clàssics japonesos com tanuki, koi, tigres o peònies, portats una mica més enllà de la tradició.",
 				link: "Mira els treballs neo tradicionals"
 			},
 			otherworks: {
 				name: "Altres treballs",
-				text: "Tot allò que no cap en una etiqueta: blackwork, línia fina, lettering i idees úniques. Porta el concepte i trobarem l'estil que millor el porte.",
+				text: "Tot allò que no cap en una etiqueta: peces a color, idees pròpies i el que tingues en ment. Porta el concepte i trobarem l'estil que millor el porte.",
 				link: "Mira altres treballs"
 			}
 		}
@@ -89,19 +93,19 @@ const va: Dict = {
 		steps: [
 			{
 				title: "Consulta",
-				text: "Envia'ns la teua idea, la zona i les teues referències. Responem en [RESPONSE TIME] per a parlar de grandària, estil i pressupost."
+				text: "Envia'm la teua idea, la zona i les teues referències. Responc en menys de 5 hores per a parlar de grandària, estil i pressupost."
 			},
 			{
 				title: "Disseny",
-				text: "El teu artista dibuixa una peça original per al teu cos. Una paga i senyal de [DEPOSIT] reserva la teua data."
+				text: "Dibuixe una peça original pensada per al teu cos. Una paga i senyal de la meitat del preu reserva la teua data. El preu depén de la grandària, la zona, el disseny i la complexitat, així que cada pressupost és personal."
 			},
 			{
 				title: "Sessió",
-				text: "Plantilla, últims ajustos i, després, tinta. Els treballs grans es repartixen en diverses sessions perquè cures entre una i altra."
+				text: "Plantilla, últims ajustos i, després, tinta. Les peces grans es repartixen en diverses sessions perquè la pell puga curar entre una i altra."
 			},
 			{
 				title: "Curació",
-				text: "Te'n vas amb les instruccions de cura i una revisió de retoc gratuïta en [TOUCH-UP WINDOW]."
+				text: "Te'n vas amb instruccions de cura perquè la peça cure bé i es mantinga viva."
 			}
 		]
 	},
@@ -121,6 +125,7 @@ const va: Dict = {
 		]
 	},
 	outro: {
+		headline: "La teua pròxima peça<br />comença ací",
 		nowBooking: "Agenda oberta",
 		social: "Xarxes socials"
 	}

@@ -4,7 +4,8 @@ const es = {
 	place: {
 		town: "La Nucía",
 		province: "Alicante",
-		country: "España"
+		country: "España",
+		street: "Carrer Alacant, 2B · 03530"
 	},
 	nav: {
 		who: "Quiénes somos",
@@ -32,19 +33,22 @@ const es = {
 		nowInstagram: "Reserva ya por Instagram"
 	},
 	who: {
-		title: "Somos <span class=\"text-accent\">Tanuki</span>",
-		p1: "En el folclore japonés, el tanuki es un cambiaformas: un embaucador que muda de piel a su antojo. Ese es nuestro oficio. Tomamos la historia que nos traes y le damos una piel nueva, línea a línea.",
-		p2: "Nuestro estudio en La Nucía es un refugio para la expresión personal. Cada línea, cada sombra y cada gota de tinta dan fe de nuestra obsesión por un oficio que es para siempre.",
+		title: "Hola, mi nombre es <span class=\"text-accent\">Nahuel Caviglia</span>",
+		p1: "En el folclore japonés, el tanuki es un cambiaformas que cambia cuando quiere. Ese es también mi oficio: tomo la historia que me traes y le doy una piel nueva, línea a línea, con cuidado y una pizca de picardía.",
+		p2: "Tatúo desde hace más de diez años y la cultura japonesa me acompaña desde el principio. Empecé en Argentina y desde entonces he tatuado en América y Europa, como artista invitado en estudios de Barcelona, Madrid, Estocolmo e Inglaterra y en varias convenciones de tatuaje. Tanuki es mi estudio en La Nucía, abierto desde febrero de 2026: anime, neo tradicional japonés y color.",
 		years: "Años tatuando",
-		artists: "Artistas residentes",
-		pieces: "Piezas curadas"
+		artists: "Artista residente",
+		pieces: "Trabajos creados"
 	},
 	where: {
 		studio: "Estudio",
 		hours: "Horario",
-		weekdays: "Mar–Vie",
+		weekdays: "Lun–Vie",
+		weekdayHours: "10:00–13:00 · 17:00–20:00",
 		saturday: "Sáb",
-		appointment: "Con cita previa",
+		saturdayHours: "10:00–13:00",
+		note: "Los horarios pueden variar, consulta el mapa antes de venir.",
+		appointment: "Sesiones según agenda, cualquier día",
 		directions: "Cómo llegar"
 	},
 	works: {
@@ -65,21 +69,21 @@ const es = {
 		close: "Cerrar"
 	},
 	styles: {
-		title: "Tres formas<br />de llevarlo",
+		title: "Tres estilos<br />para llevarlo",
 		items: {
 			anime: {
 				name: "Anime",
-				text: "Personajes y escenas de las series con las que creciste. Línea limpia, color fiel y viñetas compuestas para encajar en el cuerpo.",
+				text: "Personajes y escenas de las series con las que creciste, con línea limpia, color fiel y composiciones pensadas para encajar en el cuerpo.",
 				link: "Ver trabajos de anime"
 			},
 			neotraditional: {
 				name: "Neo tradicional",
-				text: "Contornos gruesos, color saturado y un poco de Vice City en cada pieza. Tigres, rosas, dagas y tanukis, subidos a neón.",
+				text: "Contornos marcados, color intenso y motivos clásicos japoneses como tanuki, koi, tigres o peonías, llevados un poco más allá de la tradición.",
 				link: "Ver trabajos neo tradicionales"
 			},
 			otherworks: {
 				name: "Otros trabajos",
-				text: "Todo lo que no cabe en una etiqueta: blackwork, línea fina, lettering e ideas únicas. Trae el concepto y encontraremos el estilo que mejor lo lleve.",
+				text: "Todo lo que no cabe en una etiqueta: piezas a color, ideas propias y lo que tengas en mente. Trae el concepto y encontraremos el estilo que mejor lo lleve.",
 				link: "Ver otros trabajos"
 			}
 		}
@@ -89,19 +93,19 @@ const es = {
 		steps: [
 			{
 				title: "Consulta",
-				text: "Envíanos tu idea, la zona y tus referencias. Respondemos en [RESPONSE TIME] para hablar de tamaño, estilo y presupuesto."
+				text: "Envíame tu idea, la zona y tus referencias. Respondo en menos de 5 horas para hablar de tamaño, estilo y presupuesto."
 			},
 			{
 				title: "Diseño",
-				text: "Tu artista dibuja una pieza original para tu cuerpo. Una señal de [DEPOSIT] reserva tu fecha."
+				text: "Dibujo una pieza original pensada para tu cuerpo. Una señal de la mitad del precio reserva tu fecha. El precio depende del tamaño, la zona, el diseño y la complejidad, así que cada presupuesto es personal."
 			},
 			{
 				title: "Sesión",
-				text: "Plantilla, últimos ajustes y, después, tinta. Los trabajos grandes se reparten en varias sesiones para que cures entre una y otra."
+				text: "Plantilla, últimos ajustes y, después, tinta. Las piezas grandes se reparten en varias sesiones para que la piel pueda curar entre una y otra."
 			},
 			{
 				title: "Curación",
-				text: "Te vas con las instrucciones de cuidado y una revisión de retoque gratuita en [TOUCH-UP WINDOW]."
+				text: "Te vas con instrucciones de cuidado para que tu pieza cure bien y se mantenga viva."
 			}
 		]
 	},
@@ -121,6 +125,7 @@ const es = {
 		]
 	},
 	outro: {
+		headline: "Tu próxima pieza<br />empieza aquí",
 		nowBooking: "Agenda abierta",
 		social: "Redes sociales"
 	}

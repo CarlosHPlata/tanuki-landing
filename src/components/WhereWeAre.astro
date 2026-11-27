@@ -19,18 +19,20 @@ const { t } = useI18n(Astro);
                 <address class="not-italic flex flex-col gap-2 text-base leading-normal text-muted">
                     <span class="text-[13px] tracking-[0.16em] uppercase text-paper">{t.where.studio}</span>
                     <span>Carrer de les Ones</span>
+                    <span>{t.place.street}</span>
                     <span>{t.place.town}, {t.place.province}</span>
                     <span>{t.place.country}</span>
                 </address>
                 <div class="flex flex-col gap-2 text-base leading-normal text-muted">
                     <span class="text-[13px] tracking-[0.16em] uppercase text-paper">{t.where.hours}</span>
-                    <span>{t.where.weekdays} [HOURS]</span>
-                    <span>{t.where.saturday} [HOURS]</span>
+                    <span>{t.where.weekdays} {t.where.weekdayHours}</span>
+                    <span>{t.where.saturday} {t.where.saturdayHours}</span>
                     <span>{t.where.appointment}</span>
+                    <span>{t.where.note}</span>
                 </div>
             </div>
             <a
-                href="https://maps.google.com/?q=La+Nucia+Alicante"
+                href="https://maps.app.goo.gl/wGctaT69Mh7QSnSFA"
                 target="_blank"
                 rel="noopener"
                 class="text-sm font-bold uppercase tracking-[0.16em] text-accent hover:text-paper transition-colors"

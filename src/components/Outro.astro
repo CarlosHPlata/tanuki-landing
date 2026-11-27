@@ -27,18 +27,16 @@ const { t } = useI18n(Astro);
         <div id="outro-logo" aria-hidden="true" class="outro-mask sunset-bg w-[180px] h-[208px]"></div>
         <span class="text-sm tracking-[0.4em] uppercase text-muted">{t.outro.nowBooking}</span>
         <p id="outro-date" class="sunset-text m-0 font-bold text-[clamp(56px,9vw,140px)] leading-[0.9] tracking-[-0.02em] uppercase">
-            [Next month]<br />[Year]
+            <span set:html={t.outro.headline} />
         </p>
         <a href="https://instagram.com" target="_blank" rel="noopener" class="btn-paper min-h-14 gap-3 px-10 text-[15px] tracking-[0.16em]"><InstagramIcon class="size-6" />{t.book.instagram}</a>
     </div>
     <footer
         class="relative max-w-7xl mx-auto mt-[clamp(96px,10vw,160px)] pt-8 border-t border-line flex flex-wrap gap-5 justify-between items-center text-sm text-muted"
     >
-        <span>© Tanuki Tattoo Studio · {t.place.town}</span>
+        <span>© Tanuki Studio · {t.place.town}</span>
         <nav aria-label={t.outro.social} class="flex gap-6">
             <a href="https://instagram.com" target="_blank" rel="noopener" class="hover:text-accent transition-colors">Instagram</a>
-            <a href="https://tiktok.com" target="_blank" rel="noopener" class="hover:text-accent transition-colors">TikTok</a>
-            <a href="https://facebook.com" target="_blank" rel="noopener" class="hover:text-accent transition-colors">Facebook</a>
         </nav>
     </footer>
 </section>
