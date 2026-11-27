@@ -1,16 +1,20 @@
 ---
 import Garden from "@/components/Garden.astro";
-// Pre-drawn designs, each tattooed once. Set `claimed: true` once one is taken.
-const flash = [
-    { name: "Maneki tanuki", size: "~10 cm", kanji: "狸", price: "[PRICE]", claimed: false },
-    { name: "Koi", size: "~12 cm", kanji: "鯉", price: "[PRICE]", claimed: false },
-    { name: "Hannya", size: "~14 cm", kanji: "般", price: "[PRICE]", claimed: true },
-    { name: "Peony", size: "~9 cm", kanji: "牡", price: "[PRICE]", claimed: false },
-    { name: "Great wave", size: "~15 cm", kanji: "波", price: "[PRICE]", claimed: false },
-    { name: "Snake & dagger", size: "~16 cm", kanji: "蛇", price: "[PRICE]", claimed: false },
-    { name: "Crane", size: "~11 cm", kanji: "鶴", price: "[PRICE]", claimed: true },
-    { name: "Oni mask", size: "~10 cm", kanji: "鬼", price: "[PRICE]", claimed: false },
+import { useI18n } from "@/i18n";
+
+const { t } = useI18n(Astro);
+// Pre-drawn designs, each tattooed once. Names come from the dictionaries (`flash.items`, same order). Set `claimed: true` once one is taken.
+const designs = [
+    { size: "~10 cm", kanji: "狸", price: "[PRICE]", claimed: false },
+    { size: "~12 cm", kanji: "鯉", price: "[PRICE]", claimed: false },
+    { size: "~14 cm", kanji: "般", price: "[PRICE]", claimed: true },
+    { size: "~9 cm", kanji: "牡", price: "[PRICE]", claimed: false },
+    { size: "~15 cm", kanji: "波", price: "[PRICE]", claimed: false },
+    { size: "~16 cm", kanji: "蛇", price: "[PRICE]", claimed: false },
+    { size: "~11 cm", kanji: "鶴", price: "[PRICE]", claimed: true },
+    { size: "~10 cm", kanji: "鬼", price: "[PRICE]", claimed: false },
 ];
+const flash = designs.map((design, i) => ({ ...design, name: t.flash.items[i] }));
 ---
 
 <section id="flash" class="overflow-hidden isolate relative bg-ink border-t border-line px-[clamp(20px,5vw,64px)] py-[clamp(80px,9vw,144px)]">
@@ -22,11 +26,11 @@ const flash = [
     <div class="max-w-7xl mx-auto flex flex-col gap-10">
         <div class="flex flex-wrap gap-6 justify-between items-end">
             <div class="flex flex-col gap-4">
-                <span class="eyebrow">06 · Flash</span>
-                <h2 class="section-title">Ready<br />to ink</h2>
+                <span class="eyebrow">06 · {t.nav.flash}</span>
+                <h2 class="section-title" set:html={t.flash.title} />
             </div>
             <p class="m-0 max-w-[38ch] text-[17px] leading-relaxed text-muted">
-                Pre-drawn designs, each tattooed once. Claim one and it's yours — then it's retired.
+                {t.flash.intro}
             </p>
         </div>
         <ul class="list-none m-0 p-0 grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-5">
@@ -44,7 +48,7 @@ const flash = [
                                 <span class="absolute left-3 top-3 text-[11px] tracking-[0.1em] uppercase text-[#5b534e]">[Flash art]</span>
                                 {f.claimed && (
                                     <span class="absolute inset-0 flex items-center justify-center bg-ink/72 text-sm font-bold tracking-[0.2em] uppercase text-paper">
-                                        Claimed
+                                        {t.flash.claimed}
                                     </span>
                                 )}
                             </div>

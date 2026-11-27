@@ -1,5 +1,8 @@
 ---
 import Garden from "@/components/Garden.astro";
+import { useI18n } from "@/i18n";
+
+const { t } = useI18n(Astro);
 ---
 
 <section id="where-are-we" class="overflow-hidden isolate relative bg-ink border-t border-line px-[clamp(20px,5vw,64px)] py-[clamp(80px,9vw,144px)]">
@@ -10,20 +13,20 @@ import Garden from "@/components/Garden.astro";
 
     <div class="max-w-7xl mx-auto flex flex-wrap gap-8 items-stretch">
         <div class="flex-[1_1_360px] min-w-0 flex flex-col gap-7">
-            <span class="eyebrow">02 · 地図 · Find us</span>
-            <h2 class="section-title">La Nucía,<br /><span class="text-muted">Costa Blanca</span></h2>
+            <span class="eyebrow">02 · 地図 · {t.nav.where}</span>
+            <h2 class="section-title">{t.place.town},<br /><span class="text-muted">Costa Blanca</span></h2>
             <div class="grid grid-cols-2 gap-6 pt-6 border-t border-line">
                 <address class="not-italic flex flex-col gap-2 text-base leading-normal text-muted">
-                    <span class="text-[13px] tracking-[0.16em] uppercase text-paper">Studio</span>
+                    <span class="text-[13px] tracking-[0.16em] uppercase text-paper">{t.where.studio}</span>
                     <span>Carrer de les Ones</span>
-                    <span>La Nucía, Alicante</span>
-                    <span>Spain</span>
+                    <span>{t.place.town}, {t.place.province}</span>
+                    <span>{t.place.country}</span>
                 </address>
                 <div class="flex flex-col gap-2 text-base leading-normal text-muted">
-                    <span class="text-[13px] tracking-[0.16em] uppercase text-paper">Hours</span>
-                    <span>Tue–Fri [HOURS]</span>
-                    <span>Sat [HOURS]</span>
-                    <span>By appointment</span>
+                    <span class="text-[13px] tracking-[0.16em] uppercase text-paper">{t.where.hours}</span>
+                    <span>{t.where.weekdays} [HOURS]</span>
+                    <span>{t.where.saturday} [HOURS]</span>
+                    <span>{t.where.appointment}</span>
                 </div>
             </div>
             <a
@@ -32,7 +35,7 @@ import Garden from "@/components/Garden.astro";
                 rel="noopener"
                 class="text-sm font-bold uppercase tracking-[0.16em] text-accent hover:text-paper transition-colors"
             >
-                Get directions →
+                {t.where.directions} →
             </a>
         </div>
 

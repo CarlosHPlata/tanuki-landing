@@ -1,23 +1,26 @@
 ---
 import HeroKeyBackground from "@/assets/hero-key-background.webp";
 import InstagramIcon from "@/components/InstagramIcon.astro";
+import { useI18n } from "@/i18n";
+
+const { t } = useI18n(Astro);
 
 const links = [
-    { href: "#who-we-are", label: "Who we are" },
-    { href: "#where-are-we", label: "Find us" },
-    { href: "#portfolio", label: "Works" },
-    { href: "#styles", label: "Styles" },
-    { href: "#process", label: "Process" },
-    { href: "#flash", label: "Flash" },
+    { href: "#who-we-are", label: t.nav.who },
+    { href: "#where-are-we", label: t.nav.where },
+    { href: "#portfolio", label: t.nav.works },
+    { href: "#styles", label: t.nav.styles },
+    { href: "#process", label: t.nav.process },
+    { href: "#flash", label: t.nav.flash },
 ];
 ---
 
-<aside id="side-menu" class="fixed inset-0 z-50 flex pointer-events-none" aria-label="Site menu">
+<aside id="side-menu" class="fixed inset-0 z-50 flex pointer-events-none" aria-label={t.menu.label}>
     <!-- Key art backdrop: click to close -->
     <button
         id="menu-backdrop"
         type="button"
-        aria-label="Close menu"
+        aria-label={t.menu.close}
         class="ph relative hidden md:block flex-1 overflow-hidden opacity-0 transition-opacity duration-500 pointer-events-auto cursor-pointer"
         style="display: none;"
         tabindex="-1"
@@ -37,13 +40,13 @@ const links = [
     <!-- Menu panel -->
     <nav
         id="menu-panel"
-        aria-label="Main"
+        aria-label={t.menu.main}
         class="relative ml-auto h-full w-full md:w-[560px] md:flex-none bg-ink border-l border-line px-[clamp(28px,5vw,72px)] pt-[120px] pb-14 flex flex-col justify-between gap-10 overflow-y-auto translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] pointer-events-auto shadow-2xl"
     >
         <button
             id="close-menu"
             type="button"
-            aria-label="Close menu"
+            aria-label={t.menu.close}
             class="absolute top-12 right-[clamp(20px,4vw,56px)] size-11 flex items-center justify-center text-paper hover:text-accent transition-colors"
         >
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-8" aria-hidden="true">
@@ -69,9 +72,9 @@ const links = [
         </ul>
 
         <div class="menu-item flex flex-col gap-7" style="--i: 6">
-            <a href="https://instagram.com" target="_blank" rel="noopener" class="menu-link btn-paper min-h-[60px] gap-3 text-[15px] tracking-[0.16em]"><InstagramIcon class="size-6" />Book on Instagram</a>
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="menu-link btn-paper min-h-[60px] gap-3 text-[15px] tracking-[0.16em]"><InstagramIcon class="size-6" />{t.book.instagram}</a>
             <div class="flex justify-between flex-wrap gap-4 text-sm text-muted">
-                <span>La Nucía · Alicante</span>
+                <span>{t.place.town} · {t.place.province}</span>
                 <span class="flex gap-5">
                     <a href="https://instagram.com" target="_blank" rel="noopener" class="hover:text-accent transition-colors">Instagram</a>
                     <a href="https://tiktok.com" target="_blank" rel="noopener" class="hover:text-accent transition-colors">TikTok</a>

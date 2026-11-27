@@ -1,18 +1,18 @@
 ---
 import Garden from "@/components/Garden.astro";
 import InstagramIcon from "@/components/InstagramIcon.astro";
-const filters = [
-    { id: "all", label: "All" },
-    { id: "anime", label: "Anime" },
-    { id: "neotraditional", label: "Neo traditional" },
-    { id: "otherworks", label: "Other works" },
-];
+import { useI18n } from "@/i18n";
 
-const styleNames: Record<string, string> = {
-    anime: "Anime",
-    neotraditional: "Neo traditional",
-    otherworks: "Other works",
-};
+const { t } = useI18n(Astro);
+
+const styleNames: Record<string, string> = Object.fromEntries(
+    Object.entries(t.styles.items).map(([id, style]) => [id, style.name]),
+);
+const filters = [
+    { id: "all", label: t.works.all },
+    ...Object.entries(styleNames).map(([id, label]) => ({ id, label })),
+];
+const count = (n: number) => `${n} ${n === 1 ? t.works.piece : t.works.pieces}`;
 
 // Each piece can carry a fresh photo, a healed one, or both (the large view then offers a switch).
 // A photo without `src` renders as a hatched placeholder; a photo with `src` must have `alt` or the build fails.
@@ -61,13 +61,13 @@ const scatter = (i: number) =>
 
     <div class="works-inner max-w-7xl mx-auto flex flex-col gap-10">
         <div class="works-head flex flex-col gap-4">
-            <span class="eyebrow">03 · 作品 · Selected works</span>
-            <h2 class="section-title">Healed &amp;<br />fresh</h2>
+            <span class="eyebrow">03 · 作品 · {t.works.eyebrow}</span>
+            <h2 class="section-title" set:html={t.works.title} />
         </div>
 
         <div class="works-stage">
             <div class="works-rail">
-                <div role="group" aria-label="Filter works by style" class="works-filters">
+                <div role="group" aria-label={t.works.filterAria} class="works-filters">
                     {
                         filters.filter((f) => f.id === "all" || works.some((w) => w.style === f.id)).map((f, i) => (
                             <button
@@ -83,9 +83,15 @@ const scatter = (i: number) =>
                     }
                 </div>
                 <div class="works-meter">
-                    <span class="works-rail-title" aria-hidden="true">Healed &amp; fresh</span>
-                    <p id="works-status" role="status" class="m-0 text-[13px] tracking-[0.14em] uppercase text-muted tabular-nums">
-                        {works.length} pieces
+                    <span class="works-rail-title" aria-hidden="true">{t.works.railTitle}</span>
+                    <p
+                        id="works-status"
+                        role="status"
+                        data-one={t.works.piece}
+                        data-many={t.works.pieces}
+                        class="m-0 text-[13px] tracking-[0.14em] uppercase text-muted tabular-nums"
+                    >
+                        {count(works.length)}
                     </p>
                     <span class="works-progress" aria-hidden="true"><i class="sunset-bg"></i></span>
                 </div>
@@ -97,7 +103,7 @@ const scatter = (i: number) =>
                     {
                         works.map((w, i) => {
                             const shot = w.healed?.src ? w.healed : w.fresh?.src ? w.fresh : undefined;
-                            const states = [w.fresh && "Fresh", w.healed && "Healed"].filter(Boolean);
+                            const states = [w.fresh && t.works.fresh, w.healed && t.works.healed].filter(Boolean);
                             return (
                                 <figure class="work" data-style={w.style} style={scatter(i)}>
                                     <div class="work-tilt">
@@ -143,7 +149,7 @@ const scatter = (i: number) =>
                             rel="noopener"
                             class="btn-paper min-h-12 gap-2.5 px-7 text-sm tracking-[0.16em] whitespace-nowrap"
                         >
-                            <InstagramIcon class="size-5" />Book on Instagram
+                            <InstagramIcon class="size-5" />{t.book.instagram}
                         </a>
                     </div>
                 </div>
@@ -162,25 +168,25 @@ const scatter = (i: number) =>
             <p class="work-view-style m-0 text-[13px] tracking-[0.14em] uppercase text-ember"></p>
             <h3 id="work-view-title" class="m-0 font-bold uppercase text-[clamp(28px,3vw,40px)] leading-none tracking-[-0.01em] [overflow-wrap:anywhere]"></h3>
             <dl class="work-view-facts m-0">
-                <div data-fact="placement"><dt>Placement</dt><dd></dd></div>
-                <div data-fact="artist"><dt>Artist</dt><dd></dd></div>
-                <div data-fact="state"><dt>Photo</dt><dd></dd></div>
+                <div data-fact="placement"><dt>{t.works.placement}</dt><dd></dd></div>
+                <div data-fact="artist"><dt>{t.works.artist}</dt><dd></dd></div>
+                <div data-fact="state"><dt>{t.works.photo}</dt><dd></dd></div>
             </dl>
-            <div class="work-view-switch" role="group" aria-label="Photo" hidden>
-                <button type="button" class="work-view-pill" data-shot="fresh" aria-pressed="false">Fresh</button>
-                <button type="button" class="work-view-pill" data-shot="healed" aria-pressed="true">Healed</button>
+            <div class="work-view-switch" role="group" aria-label={t.works.photo} hidden>
+                <button type="button" class="work-view-pill" data-shot="fresh" aria-pressed="false">{t.works.fresh}</button>
+                <button type="button" class="work-view-pill" data-shot="healed" aria-pressed="true">{t.works.healed}</button>
             </div>
             <div class="work-view-nav">
-                <button type="button" class="work-view-icon" data-step="-1" aria-label="Previous piece">
+                <button type="button" class="work-view-icon" data-step="-1" aria-label={t.works.prev}>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 12h-15m0 0 6.75 6.75M4.5 12l6.75-6.75" /></svg>
                 </button>
                 <span class="work-view-count tabular-nums text-[13px] tracking-[0.14em] text-muted" aria-live="polite"></span>
-                <button type="button" class="work-view-icon" data-step="1" aria-label="Next piece">
+                <button type="button" class="work-view-icon" data-step="1" aria-label={t.works.next}>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h15m0 0-6.75-6.75M19.5 12l-6.75 6.75" /></svg>
                 </button>
             </div>
         </div>
-        <button type="button" class="work-view-icon work-view-close" data-close aria-label="Close">
+        <button type="button" class="work-view-icon work-view-close" data-close aria-label={t.works.close}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6 6 18" /></svg>
         </button>
     </dialog>
@@ -727,9 +733,9 @@ const scatter = (i: number) =>
             work.hidden = filter !== "all" && work.dataset.style !== filter;
         });
         const visible = works.filter((w) => !w.hidden);
-        status.textContent = [visible.length, button.dataset.label, visible.length === 1 ? "piece" : "pieces"]
-            .filter(Boolean)
-            .join(" ");
+        // Count first, style after: the one order that reads right in every language
+        const noun = visible.length === 1 ? status.dataset.one : status.dataset.many;
+        status.textContent = [`${visible.length} ${noun}`, button.dataset.label].filter(Boolean).join(" · ");
 
         if (reel) {
             // The strip changed length: start it over, then let the new set arrive
@@ -774,6 +780,8 @@ const scatter = (i: number) =>
     const shotSwitch = q(".work-view-switch");
     const shotButtons = [...view.querySelectorAll<HTMLButtonElement>("[data-shot]")];
     const faces = works.map((w) => w.querySelector<HTMLButtonElement>(".work-face")!);
+    // The words for fresh/healed are read off the switch, which is rendered in the page language
+    const shotLabel = (which: Shot) => shotButtons.find((b) => b.dataset.shot === which)?.textContent ?? "";
     let current: HTMLButtonElement | undefined;
     let shot: Shot = "healed";
     let closing = false;
@@ -814,7 +822,7 @@ const scatter = (i: number) =>
         setFact("artist", artist);
         // Both photos: offer the switch. One: just say which it is.
         shotSwitch.hidden = !(has.fresh && has.healed);
-        setFact("state", has.fresh && has.healed ? undefined : has.healed ? "Healed" : has.fresh ? "Fresh" : undefined);
+        setFact("state", has.fresh && has.healed ? undefined : has.healed ? shotLabel("healed") : has.fresh ? shotLabel("fresh") : undefined);
         const list = shown();
         q(".work-view-count").textContent = `${list.indexOf(face) + 1} / ${list.length}`;
         view.querySelectorAll<HTMLButtonElement>("[data-step]").forEach((b) => (b.disabled = list.length < 2));

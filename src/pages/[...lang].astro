@@ -12,6 +12,15 @@ import WhereWeAre from "@/components/WhereWeAre.astro";
 import Outro from "@/components/Outro.astro";
 import SideMenu from "@/components/SideMenu.astro";
 import InstagramIcon from "@/components/InstagramIcon.astro";
+import LangSwitch from "@/components/LangSwitch.astro";
+import { defaultLocale, localeCodes, localePath, useI18n } from "@/i18n";
+
+// One page per language: Spanish at the root, the rest under their own segment.
+export function getStaticPaths() {
+	return localeCodes.map((code) => ({ params: { lang: code === defaultLocale ? undefined : code } }));
+}
+
+const { locale, t } = useI18n(Astro);
 ---
 
 <Layout>
@@ -21,18 +30,26 @@ import InstagramIcon from "@/components/InstagramIcon.astro";
 		id="header"
 		class="fixed top-0 left-0 w-full z-40 p-[clamp(20px,4.4vw,64px)] flex justify-between items-center text-paper pointer-events-none"
 	>
-		<div class="pointer-events-auto">
+		<a href={localePath(locale)} aria-label="Tanuki Tattoo" class="flex items-center pointer-events-auto">
 			<Logo
 				id="header-logo"
 				class="size-6 hover:text-accent transition-colors cursor-pointer opacity-0"
 			/>
-		</div>
-		<div class="flex items-center gap-2 sm:gap-4 pointer-events-auto">
+		</a>
+		<div class="flex items-center gap-1 sm:gap-4 pointer-events-auto">
+			<a
+				href="https://instagram.com"
+				target="_blank"
+				rel="noopener"
+				aria-label={t.book.instagram}
+				class="btn-paper min-h-11 gap-2 pl-4 pr-[22px] text-sm tracking-[0.14em]"
+				><InstagramIcon class="size-5" />{t.book.short}</a
+			>
 			<!-- TODO: point at the studio's map location -->
 			<a
 				href="#where-are-we"
 				class="flex items-center justify-center size-11 hover:text-accent transition-colors"
-				aria-label="Find the studio"
+				aria-label={t.header.findStudio}
 			>
 				<svg
 					xmlns="http://www.w3.org/2000/svg"
@@ -54,18 +71,11 @@ import InstagramIcon from "@/components/InstagramIcon.astro";
 					></path>
 				</svg>
 			</a>
-			<a
-				href="https://instagram.com"
-				target="_blank"
-				rel="noopener"
-				aria-label="Book on Instagram"
-				class="btn-paper min-h-11 gap-2 pl-4 pr-[22px] text-sm tracking-[0.14em]"
-				><InstagramIcon class="size-5" />Book</a
-			>
+			<LangSwitch />
 			<button
 				id="menu-button"
 				class="flex items-center justify-center size-11 hover:text-accent transition-colors"
-				aria-label="Open menu"
+				aria-label={t.header.openMenu}
 			>
 				<svg
 					xmlns="http://www.w3.org/2000/svg"
@@ -132,7 +142,7 @@ import InstagramIcon from "@/components/InstagramIcon.astro";
 			<span
 				aria-hidden="true"
 				class="hidden md:block absolute right-14 top-1/2 -translate-y-1/2 [writing-mode:vertical-rl] text-[13px] tracking-[0.4em] uppercase text-muted"
-				>La Nucía · Alicante · Spain</span
+				>{t.place.town} · {t.place.province} · {t.place.country}</span
 			>
 
 			<div
