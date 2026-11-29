@@ -64,8 +64,7 @@ const en: Dict = {
 		eyebrow: "Selected works",
 		title: "Healed &amp;<br />fresh",
 		railTitle: "Healed & fresh",
-		filterAria: "Filter works by style",
-		all: "All",
+		more: "See more",
 		piece: "piece",
 		pieces: "pieces",
 		fresh: "Fresh",
@@ -121,7 +120,6 @@ const en: Dict = {
 	flash: {
 		title: "Ready<br />to ink",
 		intro: "Pre-drawn designs, each tattooed once. Claim one and it's yours — then it's retired.",
-		claimed: "Claimed",
 		items: [
 			"Maneki tanuki",
 			"Koi",

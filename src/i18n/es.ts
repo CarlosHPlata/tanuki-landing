@@ -64,8 +64,7 @@ const es = {
 		eyebrow: "Trabajos seleccionados",
 		title: "Curados y<br />frescos",
 		railTitle: "Curados y frescos",
-		filterAria: "Filtrar trabajos por estilo",
-		all: "Todos",
+		more: "Ver más",
 		piece: "pieza",
 		pieces: "piezas",
 		fresh: "Fresco",
@@ -121,7 +120,6 @@ const es = {
 	flash: {
 		title: "Listos<br />para tatuar",
 		intro: "Diseños ya dibujados que se tatúan una sola vez. Reserva uno y es tuyo; después se retira.",
-		claimed: "Reservado",
 		items: [
 			"Maneki tanuki",
 			"Koi",

@@ -1,9 +1,16 @@
 ---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
 import Garden from "@/components/Garden.astro";
+import animeInosuke from "@/assets/anime/IMG_4286.webp";
+import animeGrimmjow from "@/assets/anime/B3974C85-F0A6-47D8-AAA1-98E40BD99A60.webp";
+import animeZoro from "@/assets/anime/540452E3-04A5-46C0-8A0D-42A28923AE04.webp";
 import { useI18n } from "@/i18n";
 
 const { t } = useI18n(Astro);
 const copy = t.styles.items;
+// A tile with `img` shows the photo (it needs `alt`); one without stays a hatched placeholder with its label.
+type Tile = { label?: string; img?: ImageMetadata; alt?: string; cls?: string; glow?: boolean; small?: boolean };
 const styles = [
     {
         kanji: "漫",
@@ -13,10 +20,10 @@ const styles = [
         reverse: false,
         grid: "grid-cols-2 grid-rows-[260px_260px]",
         tiles: [
-            { label: "[Photo: anime piece, tall crop]", cls: "row-span-2" },
-            { label: "[Photo: anime piece]" },
-            { label: "[Photo: anime detail]" },
-        ],
+            { img: animeInosuke, alt: "Anime forearm tattoo of Inosuke in his boar mask, in full colour, next to the stencil drawings", cls: "row-span-2" },
+            { img: animeGrimmjow, alt: "Anime forearm tattoo of a blue-haired character mid-shout, in full colour" },
+            { img: animeZoro, alt: "Anime forearm tattoo of Zoro with a sword in his teeth, in full colour" },
+        ] as Tile[],
     },
     {
         kanji: "光",
@@ -29,7 +36,7 @@ const styles = [
             { label: "[Photo: rose & dagger]" },
             { label: "[Photo: tiger thigh piece]", cls: "row-span-2", glow: true },
             { label: "[Photo: neon tanuki]" },
-        ],
+        ] as Tile[],
     },
     {
         kanji: "他",
@@ -43,9 +50,14 @@ const styles = [
             { label: "[Photo]", small: true },
             { label: "[Photo]", small: true },
             { label: "[Photo]", small: true },
-        ],
+        ] as Tile[],
     },
 ];
+for (const s of styles) {
+    for (const tile of s.tiles) {
+        if (tile.img && !tile.alt?.trim()) throw new Error(`Styles: a "${s.id}" tile has a photo without alt text`);
+    }
+}
 ---
 
 <section id="styles" class="overflow-hidden isolate relative bg-ink border-t border-line">
@@ -91,9 +103,7 @@ const styles = [
 					</h3>
 					<p class="relative m-0 text-[19px] leading-[1.65] text-muted max-w-[42ch]">{s.text}</p>
 					<a
-						href="#portfolio"
-						data-work-filter={s.id}
-						class="relative text-sm font-bold tracking-[0.16em] uppercase text-accent hover:text-paper transition-colors"
+						href="#portfolio"						class="relative text-sm font-bold tracking-[0.16em] uppercase text-accent hover:text-paper transition-colors"
 					>
 						{s.link} <span aria-hidden="true">→</span>
 					</a>
@@ -101,20 +111,31 @@ const styles = [
 				<div class:list={["style-collage flex-[1.5_1_460px] min-w-0 grid gap-4", s.grid]}>
 					{s.tiles.map((t) => (
 						<div class:list={["ph style-tile relative rounded border border-line overflow-hidden", t.cls]}>
+							{t.img && (
+								<Image
+									src={t.img}
+									alt={t.alt ?? ""}
+									widths={[400, 700, 1000]}
+									sizes="(min-width: 1280px) 440px, (min-width: 900px) 35vw, 50vw"
+									class="absolute inset-0 w-full h-full object-cover"
+								/>
+							)}
 							{t.glow && (
 								<div
 									aria-hidden="true"
 									class="absolute inset-0 bg-[linear-gradient(0deg,rgb(255_45_135/0.25),rgb(11_10_12/0)_60%)]"
 								/>
 							)}
-							<span
-								class:list={[
-									"absolute tracking-[0.1em] uppercase text-muted",
-									t.small ? "left-3 bottom-3 text-[11px]" : "left-4 bottom-3.5 text-xs",
-								]}
-							>
-								{t.label}
-							</span>
+							{t.label && (
+								<span
+									class:list={[
+										"absolute tracking-[0.1em] uppercase text-muted",
+										t.small ? "left-3 bottom-3 text-[11px]" : "left-4 bottom-3.5 text-xs",
+									]}
+								>
+									{t.label}
+								</span>
+							)}
 						</div>
 					))}
 				</div>

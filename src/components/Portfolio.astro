@@ -1,4 +1,6 @@
 ---
+import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
 import { INSTAGRAM_URL } from "@/lib/site";
 import Garden from "@/components/Garden.astro";
 import InstagramIcon from "@/components/InstagramIcon.astro";
@@ -9,32 +11,86 @@ const { t } = useI18n(Astro);
 const styleNames: Record<string, string> = Object.fromEntries(
     Object.entries(t.styles.items).map(([id, style]) => [id, style.name]),
 );
-const filters = [
-    { id: "all", label: t.works.all },
-    ...Object.entries(styleNames).map(([id, label]) => ({ id, label })),
-];
+// Only the first prints load with the page; the rest wait behind "see more"
+const FIRST = 10;
 const count = (n: number) => `${n} ${n === 1 ? t.works.piece : t.works.pieces}`;
 
 // Each piece can carry a fresh photo, a healed one, or both (the large view then offers a switch).
+// `photo` is a single picture whose state isn't stated, so it gets no fresh/healed tag.
 // A photo without `src` renders as a hatched placeholder; a photo with `src` must have `alt` or the build fails.
-// Cards crop to 2:3 (`focus` moves the crop, e.g. "50% 20%"); the large view shows the photo whole.
-type Photo = { src?: string; alt?: string; focus?: string };
-type Work = { label: string; style: string; placement?: string; artist?: string; fresh?: Photo; healed?: Photo };
+// Cards crop to 2:3 (`focus` moves the crop, e.g. "50% 20%") and load `thumb`; the large view shows `src` whole.
+type Photo = { src?: string; thumb?: string; alt?: string; focus?: string };
+type Work = { label: string; style: string; placement?: string; artist?: string; fresh?: Photo; healed?: Photo; photo?: Photo };
+
+// Photos live in src/assets/gallery; a work names its file without the extension.
+const gallery = import.meta.glob<{ default: ImageMetadata }>("/src/assets/gallery/*.webp", { eager: true });
+const ARTIST = "Nahuel Caviglia";
+const shot = async (file: string, alt: string, focus?: string): Promise<Photo> => {
+    const image = gallery[`/src/assets/gallery/${file}.webp`]?.default;
+    if (!image) throw new Error(`Portfolio: no photo "${file}.webp" in src/assets/gallery`);
+    const thumb = await getImage({ src: image, width: 640, format: "webp" });
+    // The originals are already web-sized webp; re-encoding them only adds bytes
+    return { src: image.src, thumb: thumb.src, alt, focus };
+};
+const pieces: { label: string; style: string; file: string; alt: string; focus?: string }[] = [
+    { label: "Rengoku", style: "anime", file: "IMG_4968", alt: "Colour forearm tattoo of Rengoku from Demon Slayer, flaming hair and sword, beside the stencil drawings" },
+    { label: "Itachi", style: "anime", file: "IMG_3483", alt: "Colour forearm tattoo of Itachi Uchiha from Naruto in his Akatsuki cloak" },
+    { label: "Spike Spiegel", style: "anime", file: "IMG_5987", alt: "Colour upper-arm tattoo of Spike Spiegel from Cowboy Bebop against a city skyline" },
+    { label: "Inosuke", style: "anime", file: "IMG_4286", alt: "Colour forearm tattoo of Inosuke from Demon Slayer in his boar mask" },
+    { label: "Gengar sleeve", style: "anime", file: "IMG_9191", alt: "Full colour leg sleeve with Gengar and other ghost Pokémon, seen from the side" },
+    { label: "Howl & Calcifer", style: "anime", file: "IMG_7819", alt: "Colour forearm tattoo of Howl holding Calcifer, from Howl's Moving Castle" },
+    { label: "Zoro", style: "anime", file: "540452E3-04A5-46C0-8A0D-42A28923AE04", alt: "Colour forearm tattoo of Zoro from One Piece with a sword in his teeth" },
+    { label: "Kokushibo", style: "anime", file: "IMG_3433", alt: "Colour forearm tattoo of the six-eyed demon Kokushibo from Demon Slayer" },
+    { label: "Mononoke", style: "anime", file: "IMG_1729", alt: "Colour calf tattoo of San's red mask from Princess Mononoke, with kodama spirits in a green forest" },
+    { label: "Shinobu", style: "anime", file: "IMG_0108", alt: "Colour forearm tattoo of Shinobu Kocho from Demon Slayer drawing her sword" },
+    { label: "Vegeta", style: "anime", file: "4B7F01C5-34B6-4A7C-83D3-4E06C62469CE", alt: "Black and grey forearm tattoo of Vegeta from Dragon Ball, arms crossed" },
+    { label: "Ginkgo", style: "otherworks", file: "IMG_2653", alt: "Small fine-line tattoo of a ginkgo sprig tied with a red thread" },
+    { label: "Tanjiro", style: "anime", file: "IMG_7590", alt: "Colour forearm tattoo of Tanjiro from Demon Slayer with wisteria behind him" },
+    { label: "Naruto", style: "anime", file: "IMG_3010", alt: "Colour forearm tattoo of Naruto in his headband" },
+    { label: "Alphonse", style: "anime", file: "1AFAA358-994A-47A9-B949-3C223495246B", alt: "Colour forearm tattoo of Alphonse Elric's armour from Fullmetal Alchemist with red alchemy sparks" },
+    { label: "Mew", style: "anime", file: "IMG_3791", alt: "Colour forearm tattoo of the Pokémon Mew in bright pink" },
+    { label: "Meliodas", style: "anime", file: "IMG_6857", alt: "Colour forearm tattoo of Meliodas from The Seven Deadly Sins with purple flames" },
+    { label: "Piccolo", style: "anime", file: "IMG_4490", alt: "Colour shoulder tattoo of Piccolo from Dragon Ball" },
+    { label: "Gold saint", style: "anime", file: "IMG_2437", alt: "Colour forearm tattoo of a gold-armoured saint from Saint Seiya" },
+    { label: "Levi", style: "anime", file: "IMG_2493", alt: "Colour forearm tattoo of Levi from Attack on Titan with his blades, blood-streaked" },
+    { label: "Nobara", style: "anime", file: "IMG_5254", alt: "Colour forearm tattoo of Nobara Kugisaki from Jujutsu Kaisen grinning" },
+    { label: "Sora", style: "anime", file: "IMG_8063", alt: "Colour forearm tattoo of Sora from Kingdom Hearts" },
+    { label: "Zoro & Chopper", style: "anime", file: "IMG_3132", alt: "Colour forearm tattoo of Zoro with Chopper in samurai armour above him, from One Piece" },
+    { label: "Zoro", style: "anime", file: "IMG_6557", alt: "Colour forearm tattoo of Zoro from One Piece, eyes narrowed, beside the stencil drawings" },
+    { label: "Gengar", style: "anime", file: "IMG_6984", alt: "Colour thigh tattoo of Gengar grinning among pink ghost smoke" },
+    { label: "Gengar sleeve", style: "anime", file: "IMG_9118", alt: "Close-up of a colour thigh tattoo of Gengar in a Pokémon leg sleeve" },
+    { label: "Goku", style: "anime", file: "IMG_3957", alt: "Black and grey forearm tattoo of Super Saiyan Goku" },
+    { label: "Vegito Blue", style: "anime", file: "IMG_7964", alt: "Colour forearm tattoo of a blue-haired Saiyan with a blue aura, from Dragon Ball" },
+    { label: "Grimmjow", style: "anime", file: "B3974C85-F0A6-47D8-AAA1-98E40BD99A60", alt: "Colour forearm tattoo of a blue-haired character mid-shout" },
+    { label: "Anime piece", style: "anime", file: "IMG_5395", alt: "Colour forearm tattoo of a dark-haired anime character, blood-streaked, beside the stencil drawings" },
+    { label: "Anime piece", style: "anime", file: "IMG_6233", alt: "Colour forearm tattoo of a hooded anime character above a glowing red eye" },
+    { label: "Anime piece", style: "anime", file: "IMG_5069", alt: "Colour forearm tattoo of a long-haired anime character in sepia tones" },
+    { label: "Anime piece", style: "anime", file: "IMG_6483", alt: "Colour upper-arm tattoo of a white-haired anime character in pink and red clouds" },
+    { label: "Anime piece", style: "anime", file: "IMG_7238", alt: "Colour forearm tattoo of a grinning anime character in a hat" },
+    { label: "Anime piece", style: "anime", file: "IMG_7415", alt: "Colour upper-arm tattoo of a white-haired anime character in pink light" },
+    { label: "Anime piece", style: "anime", file: "IMG_7741", alt: "Colour forearm tattoo of a dark-haired anime fighter with a blue aura" },
+    { label: "Anime piece", style: "anime", file: "IMG_7927", alt: "Colour upper-arm tattoo of a blue-haired anime character in armour" },
+    { label: "Anime piece", style: "anime", file: "IMG_8130", alt: "Colour upper-arm tattoo of an anime woman in a headscarf under a blue sun symbol" },
+    { label: "Anime piece", style: "anime", file: "IMG_9237", alt: "Colour calf tattoo of a green and white Pokémon with stars" },
+    { label: "Anime piece", style: "anime", file: "IMG_9289", alt: "Colour forearm tattoo of an anime character in red and green" },
+    { label: "Anime piece", style: "anime", file: "IMG_2009", alt: "Colour forearm tattoo of a pink-haired anime character with a fanged mask" },
+    { label: "Anime piece", style: "anime", file: "IMG_3273", alt: "Colour forearm tattoo of an anime character in blue and red" },
+    { label: "Anime piece", style: "anime", file: "IMG_6323", alt: "Colour forearm tattoo of a spiky-haired anime character" },
+    { label: "Anime piece", style: "anime", file: "IMG_4187", alt: "Small colour forearm tattoo of a cartoon character in green" },
+    { label: "Anime piece", style: "anime", file: "FullSizeRender", alt: "Colour forearm tattoo of a dark-haired anime character, beside the stencil drawings" },
+    { label: "Matching pair", style: "anime", file: "IMG_6326", alt: "Two forearms side by side with matching colour anime tattoos" },
+    { label: "Straw Hat flags", style: "anime", file: "IMG_8956", alt: "Small black tattoos of Zoro's and Luffy's Jolly Roger flags on a calf" },
+    { label: "Turtle", style: "otherworks", file: "IMG_8965", alt: "Small black and grey tattoo of a turtle on a forearm" },
+];
 const works: Work[] = [
-    { label: "[Anime piece 1]", style: "anime", placement: "[Placement]", artist: "[Artist]", fresh: {}, healed: {} },
-    { label: "[Other work 1]", style: "otherworks", placement: "[Placement]", artist: "[Artist]", healed: {} },
-    { label: "[Neo traditional piece 1]", style: "neotraditional", placement: "[Placement]", artist: "[Artist]", fresh: {} },
-    { label: "[Anime piece 2]", style: "anime", placement: "[Placement]", artist: "[Artist]", fresh: {}, healed: {} },
-    { label: "[Other work 2]", style: "otherworks", placement: "[Placement]", artist: "[Artist]", healed: {} },
-    { label: "[Neo traditional piece 2]", style: "neotraditional", placement: "[Placement]", artist: "[Artist]", fresh: {} },
-    { label: "[Anime piece 3]", style: "anime", placement: "[Placement]", artist: "[Artist]", healed: {} },
-    { label: "[Other work 3]", style: "otherworks", placement: "[Placement]", artist: "[Artist]", fresh: {}, healed: {} },
-    { label: "[Neo traditional piece 3]", style: "neotraditional", placement: "[Placement]", artist: "[Artist]", fresh: {} },
+    ...(await Promise.all(
+        pieces.map(async (p) => ({ label: p.label, style: p.style, artist: ARTIST, photo: await shot(p.file, p.alt, p.focus) })),
+    )),
 ];
 
 for (const w of works) {
     if (!styleNames[w.style]) throw new Error(`Portfolio: "${w.label}" uses an unknown style "${w.style}"`);
-    for (const photo of [w.fresh, w.healed]) {
+    for (const photo of [w.fresh, w.healed, w.photo]) {
         if (photo?.src && !photo.alt?.trim()) throw new Error(`Portfolio: "${w.label}" has a photo without alt text`);
     }
 }
@@ -68,28 +124,9 @@ const scatter = (i: number) =>
 
         <div class="works-stage">
             <div class="works-rail">
-                <div role="group" aria-label={t.works.filterAria} class="works-filters">
-                    {
-                        filters.filter((f) => f.id === "all" || works.some((w) => w.style === f.id)).map((f, i) => (
-                            <button
-                                type="button"
-                                class="work-filter min-h-11 px-5 rounded-full text-[13px] font-bold tracking-[0.14em] uppercase cursor-pointer border transition-colors aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:border-paper aria-[pressed=false]:bg-ink aria-[pressed=false]:text-paper aria-[pressed=false]:border-muted/60 hover:border-paper"
-                                data-filter={f.id}
-                                data-label={f.id === "all" ? "" : f.label}
-                                aria-pressed={i === 0 ? "true" : "false"}
-                            >
-                                {f.label}
-                            </button>
-                        ))
-                    }
-                </div>
                 <div class="works-meter">
                     <span class="works-rail-title" aria-hidden="true">{t.works.railTitle}</span>
                     <p
-                        id="works-status"
-                        role="status"
-                        data-one={t.works.piece}
-                        data-many={t.works.pieces}
                         class="m-0 text-[13px] tracking-[0.14em] uppercase text-muted tabular-nums"
                     >
                         {count(works.length)}
@@ -103,10 +140,10 @@ const scatter = (i: number) =>
                     <div class="works-grid">
                     {
                         works.map((w, i) => {
-                            const shot = w.healed?.src ? w.healed : w.fresh?.src ? w.fresh : undefined;
+                            const cover = w.healed?.src ? w.healed : w.fresh?.src ? w.fresh : w.photo?.src ? w.photo : undefined;
                             const states = [w.fresh && t.works.fresh, w.healed && t.works.healed].filter(Boolean);
                             return (
-                                <figure class="work" data-style={w.style} style={scatter(i)}>
+                                <figure class="work" data-style={w.style} style={scatter(i)} hidden={i >= FIRST}>
                                     <div class="work-tilt">
                                         <button
                                             type="button"
@@ -120,15 +157,17 @@ const scatter = (i: number) =>
                                             data-fresh-alt={w.fresh?.alt}
                                             data-healed={w.healed ? (w.healed.src ?? "") : undefined}
                                             data-healed-alt={w.healed?.alt}
+                                            data-photo={w.photo ? (w.photo.src ?? "") : undefined}
+                                            data-photo-alt={w.photo?.alt}
                                         >
-                                            {shot && (
+                                            {cover && (
                                                 <img
-                                                    src={shot.src}
-                                                    alt={shot.alt}
+                                                    src={cover.thumb ?? cover.src}
+                                                    alt={cover.alt}
                                                     loading="lazy"
                                                     decoding="async"
                                                     class="absolute inset-0 w-full h-full object-cover"
-                                                    style={shot.focus ? `object-position:${shot.focus}` : undefined}
+                                                    style={cover.focus ? `object-position:${cover.focus}` : undefined}
                                                 />
                                             )}
                                             {states.length > 0 && <span class="work-state">{states.join(" + ")}</span>}
@@ -144,6 +183,16 @@ const scatter = (i: number) =>
                     }
                     </div>
                     <div class="works-end">
+                        {works.length > FIRST && (
+                            <button
+                                type="button"
+                                class="works-more inline-flex items-center gap-2.5 min-h-11 text-sm font-bold tracking-[0.16em] uppercase text-accent hover:text-paper focus-visible:text-paper transition-colors cursor-pointer"
+                            >
+                                {t.works.more}
+                                <span class="text-muted font-semibold tabular-nums">+{works.length - FIRST}</span>
+                                <span class="works-more-arrow" aria-hidden="true">→</span>
+                            </button>
+                        )}
                         <a
                             href={INSTAGRAM_URL}
                             target="_blank"
@@ -208,19 +257,6 @@ const scatter = (i: number) =>
     .works-progress {
         display: none;
     }
-    .works-filters {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-        flex: 1 1 100%;
-    }
-    @media (min-width: 520px) {
-        .works-filters {
-            display: flex;
-            flex-wrap: wrap;
-            flex: 0 1 auto;
-        }
-    }
     .works-meter {
         display: flex;
         align-items: center;
@@ -239,7 +275,7 @@ const scatter = (i: number) =>
         margin: 0;
         aspect-ratio: 2 / 3;
     }
-    /* "of :not([hidden])" keeps the stagger intact while a filter is on */
+    /* "of :not([hidden])" keeps the stagger intact while the later prints wait behind "see more" */
     /* Offsets use top/left, not translate: GSAP bakes translate into the transforms it animates */
     .work:nth-child(even of :not([hidden])) {
         top: var(--drop);
@@ -319,6 +355,29 @@ const scatter = (i: number) =>
         justify-content: center;
         gap: 12px;
         margin-top: clamp(32px, 5vw, 56px);
+    }
+
+    /* "See more" speaks like the style links ("See anime work →"): accent text, no fill, so the
+       paper Instagram button stays the one call to action. The arrow points where the new prints arrive. */
+    .works-more {
+        padding: 0;
+        border: 0;
+        background: none;
+        font-family: inherit;
+    }
+    .works-more-arrow {
+        display: inline-block;
+        rotate: 90deg; /* the wall grows downwards */
+        transition: translate 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .works-more:hover .works-more-arrow,
+    .works-more:focus-visible .works-more-arrow {
+        translate: 0 3px;
+    }
+    .works-end {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
     }
 
     /* A print picked up off the table: it lifts and turns with a little overshoot */
@@ -548,9 +607,6 @@ const scatter = (i: number) =>
         letter-spacing: 0.14em;
         text-transform: uppercase;
     }
-    .is-reel .works-filters {
-        flex-wrap: nowrap;
-    }
     .is-reel .works-meter {
         margin-left: auto;
     }
@@ -621,6 +677,16 @@ const scatter = (i: number) =>
     .is-reel .works-strip:has(.work:nth-child(odd of :not([hidden])):nth-last-child(1 of :not([hidden]))) .works-end {
         margin-left: calc(var(--card) * 0.4);
     }
+    .is-reel .works-more-arrow {
+        rotate: 0deg; /* the reel grows to the right */
+    }
+    .is-reel .works-more:hover .works-more-arrow,
+    .is-reel .works-more:focus-visible .works-more-arrow {
+        translate: 3px 0;
+    }
+    .is-reel .works-end {
+        gap: 24px;
+    }
     .is-reel .works-end > a {
         justify-content: center;
     }
@@ -636,9 +702,8 @@ const scatter = (i: number) =>
 <script>
     import { gsap } from "gsap";
     import { ScrollTrigger } from "gsap/ScrollTrigger";
-    import { Flip } from "gsap/Flip";
 
-    gsap.registerPlugin(ScrollTrigger, Flip);
+    gsap.registerPlugin(ScrollTrigger);
 
     const section = document.getElementById("portfolio")!;
     const stage = section.querySelector<HTMLElement>(".works-stage")!;
@@ -646,9 +711,7 @@ const scatter = (i: number) =>
     const strip = document.getElementById("works-strip")!;
     const railTitle = section.querySelector<HTMLElement>(".works-rail-title")!;
     const progress = section.querySelector<HTMLElement>(".works-progress")!;
-    const status = document.getElementById("works-status")!;
     const end = section.querySelector<HTMLElement>(".works-end")!;
-    const buttons = section.querySelectorAll<HTMLButtonElement>(".work-filter");
     const works = gsap.utils.toArray<HTMLElement>(".work", strip);
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -704,7 +767,7 @@ const scatter = (i: number) =>
     mm.add(
         "(prefers-reduced-motion: no-preference) and ((max-width: 767px) or (max-height: 739px))",
         () => {
-            ScrollTrigger.batch(works, {
+            ScrollTrigger.batch(works.filter((w) => !w.hidden), {
                 start: "top 90%",
                 once: true,
                 onEnter: (els) =>
@@ -725,52 +788,26 @@ const scatter = (i: number) =>
         window.scrollTo({ top: reel.start + gsap.utils.clamp(0, travel(), offset), behavior: "instant" });
     });
 
-    const applyFilter = (filter: string, animate = true) => {
-        const button = [...buttons].find((b) => b.dataset.filter === filter);
-        if (!button || button.getAttribute("aria-pressed") === "true") return;
-        const moving = [...works, end];
-        const state = reel ? null : Flip.getState(moving);
-
-        buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
-        works.forEach((work) => {
-            work.hidden = filter !== "all" && work.dataset.style !== filter;
-        });
-        const visible = works.filter((w) => !w.hidden);
-        // Count first, style after: the one order that reads right in every language
-        const noun = visible.length === 1 ? status.dataset.one : status.dataset.many;
-        status.textContent = [`${visible.length} ${noun}`, button.dataset.label].filter(Boolean).join(" · ");
-
-        if (reel) {
-            // The strip changed length: start it over, then let the new set arrive
-            if (window.scrollY > reel.start) window.scrollTo({ top: reel.start, behavior: "instant" });
-            ScrollTrigger.refresh();
-            reel.getTween()?.progress(1);
-            if (animate && !reduceMotion.matches) {
-                gsap.fromTo(
-                    [...visible, end],
-                    { autoAlpha: 0, x: 48 },
-                    { autoAlpha: 1, x: 0, duration: 0.6, ease: "expo.out", stagger: 0.04, clearProps: "transform,opacity,visibility", overwrite: true },
-                );
-            }
-            return;
-        }
-
+    // "See more": the rest of the prints join the wall (or the end of the reel) and load only now
+    const more = section.querySelector<HTMLButtonElement>(".works-more");
+    more?.addEventListener("click", () => {
+        const rest = works.filter((w) => w.hidden);
+        rest.forEach((w) => (w.hidden = false));
+        more.remove();
+        // The reel maps scroll to travel one to one, so a longer strip carries on from where it stands
         ScrollTrigger.refresh();
-        if (!animate || reduceMotion.matches || !state) return;
-        Flip.from(state, {
-            duration: 0.5,
-            ease: "power2.inOut",
-            onEnter: (els) =>
-                gsap.fromTo(els, { autoAlpha: 0, scale: 0.96 }, { autoAlpha: 1, scale: 1, duration: 0.4 }),
-        });
-    };
-
-    buttons.forEach((button) => {
-        button.addEventListener("click", () => applyFilter(button.dataset.filter ?? "all"));
+        // Focus would be lost with the button: carry on from the first new piece
+        rest[0]?.querySelector<HTMLElement>(".work-face")?.focus({ preventScroll: true });
+        if (reduceMotion.matches) return;
+        gsap.fromTo(
+            rest,
+            reel ? { autoAlpha: 0, x: 48 } : { autoAlpha: 0, y: 40 },
+            { autoAlpha: 1, x: 0, y: 0, duration: 0.7, ease: "expo.out", stagger: 0.05, clearProps: "transform,opacity,visibility" },
+        );
     });
 
     // ---------- The large view ----------
-    type Shot = "fresh" | "healed";
+    type Shot = "fresh" | "healed" | "photo";
     const view = document.getElementById("work-view") as HTMLDialogElement;
     const q = <T extends HTMLElement>(selector: string) => view.querySelector<T>(selector)!;
     const frame = q(".work-view-frame");
@@ -804,7 +841,7 @@ const scatter = (i: number) =>
         photo.hidden = !url;
         blank.hidden = Boolean(url);
         if (!url) return;
-        photo.alt = face.dataset[which === "fresh" ? "freshAlt" : "healedAlt"] ?? "";
+        photo.alt = face.dataset[`${which}Alt`] ?? "";
         if (photo.getAttribute("src") !== url) {
             photo.src = url;
             await photo.decode().catch(() => {
@@ -829,7 +866,7 @@ const scatter = (i: number) =>
         const list = shown();
         q(".work-view-count").textContent = `${list.indexOf(face) + 1} / ${list.length}`;
         view.querySelectorAll<HTMLButtonElement>("[data-step]").forEach((b) => (b.disabled = list.length < 2));
-        await showShot(face, has.healed ? "healed" : "fresh");
+        await showShot(face, has.healed ? "healed" : has.fresh ? "fresh" : "photo");
     };
 
     const openView = async (face: HTMLButtonElement) => {
@@ -922,10 +959,4 @@ const scatter = (i: number) =>
     for (const type of ["wheel", "touchmove"] as const) {
         view.addEventListener(type, (event) => event.preventDefault(), { passive: false });
     }
-
-    // "See anime work" and friends elsewhere on the page arrive with their style already picked
-    document.addEventListener("click", (event) => {
-        const link = (event.target as HTMLElement).closest<HTMLElement>("[data-work-filter]");
-        if (link?.dataset.workFilter) applyFilter(link.dataset.workFilter, false);
-    });
 </script>

@@ -64,8 +64,7 @@ const va: Dict = {
 		eyebrow: "Treballs seleccionats",
 		title: "Curats i<br />frescos",
 		railTitle: "Curats i frescos",
-		filterAria: "Filtra els treballs per estil",
-		all: "Tots",
+		more: "Veure'n més",
 		piece: "peça",
 		pieces: "peces",
 		fresh: "Fresc",
@@ -121,7 +120,6 @@ const va: Dict = {
 	flash: {
 		title: "Llestos<br />per a tatuar",
 		intro: "Dissenys ja dibuixats que es tatuen una sola vegada. Reserva'n un i és teu; després es retira.",
-		claimed: "Reservat",
 		items: [
 			"Maneki tanuki",
 			"Koi",

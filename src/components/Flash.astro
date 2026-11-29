@@ -1,21 +1,31 @@
 ---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
 import { INSTAGRAM_URL } from "@/lib/site";
+import readyMasked from "@/assets/readytogo/Ilustración_sin_título 2.webp";
+import readySesshomaru from "@/assets/readytogo/Ilustración_sin_título 8.webp";
 import Garden from "@/components/Garden.astro";
 import { useI18n } from "@/i18n";
 
 const { t } = useI18n(Astro);
-// Pre-drawn designs, each tattooed once. Names come from the dictionaries (`flash.items`, same order). Set `claimed: true` once one is taken.
-const designs = [
-    { size: "~10 cm", kanji: "狸", price: "[PRICE]", claimed: false },
-    { size: "~12 cm", kanji: "鯉", price: "[PRICE]", claimed: false },
-    { size: "~14 cm", kanji: "般", price: "[PRICE]", claimed: true },
-    { size: "~9 cm", kanji: "牡", price: "[PRICE]", claimed: false },
-    { size: "~15 cm", kanji: "波", price: "[PRICE]", claimed: false },
-    { size: "~16 cm", kanji: "蛇", price: "[PRICE]", claimed: false },
-    { size: "~11 cm", kanji: "鶴", price: "[PRICE]", claimed: true },
-    { size: "~10 cm", kanji: "鬼", price: "[PRICE]", claimed: false },
+// Pre-drawn designs, each tattooed once.
+// A design with `art` shows the drawing (it needs `alt`) and its own `name`; one without is a placeholder
+// whose name comes from the dictionaries (`flash.items`, same order).
+type Design = { kanji: string; art?: ImageMetadata; alt?: string; name?: string };
+const designs: Design[] = [
+    { kanji: "狸", art: readyMasked, name: "Okarun", alt: "Flash design: a white-haired anime character with red face markings and a fanged black mask, on pink brushstrokes" },
+    { kanji: "鯉", art: readySesshomaru, name: "Sesshomaru", alt: "Flash design: Sesshomaru from Inuyasha under a full moon, on teal brushstrokes" },
+    { kanji: "般" },
+    { kanji: "牡" },
+    { kanji: "波" },
+    { kanji: "蛇" },
+    { kanji: "鶴" },
+    { kanji: "鬼" },
 ];
-const flash = designs.map((design, i) => ({ ...design, name: t.flash.items[i] }));
+for (const d of designs) {
+    if (d.art && !d.alt?.trim()) throw new Error(`Flash: "${d.name}" has art without alt text`);
+}
+const flash = designs.map((design, i) => ({ ...design, name: design.name ?? t.flash.items[i] }));
 ---
 
 <section id="flash" class="overflow-hidden isolate relative bg-ink border-t border-line px-[clamp(20px,5vw,64px)] py-[clamp(80px,9vw,144px)]">
@@ -40,24 +50,27 @@ const flash = designs.map((design, i) => ({ ...design, name: t.flash.items[i] })
                     <li class="flash-card">
                         <a href={INSTAGRAM_URL} target="_blank" rel="noopener" class="group flex flex-col gap-3.5 text-paper">
                             <div class="relative aspect-square rounded overflow-hidden bg-paper border border-line transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-1 group-hover:scale-[1.02] group-focus-visible:rotate-1 group-focus-visible:scale-[1.02]">
-                                <div
-                                    aria-hidden="true"
-                                    class="absolute inset-0 flex items-center justify-center font-jp font-black text-[88px] text-ink/12 transition-transform duration-400 group-hover:scale-104"
-                                >
-                                    {f.kanji}
-                                </div>
-                                <span class="absolute left-3 top-3 text-[11px] tracking-[0.1em] uppercase text-[#5b534e]">[Flash art]</span>
-                                {f.claimed && (
-                                    <span class="absolute inset-0 flex items-center justify-center bg-ink/72 text-sm font-bold tracking-[0.2em] uppercase text-paper">
-                                        {t.flash.claimed}
-                                    </span>
+                                {f.art ? (
+                                    <Image
+                                        src={f.art}
+                                        alt={f.alt ?? ""}
+                                        widths={[320, 560]}
+                                        sizes="(min-width: 1280px) 300px, (min-width: 640px) 33vw, 100vw"
+                                        class="absolute inset-0 w-full h-full object-contain p-3 transition-transform duration-400 group-hover:scale-104"
+                                    />
+                                ) : (
+                                    <>
+                                        <div
+                                            aria-hidden="true"
+                                            class="absolute inset-0 flex items-center justify-center font-jp font-black text-[88px] text-ink/12 transition-transform duration-400 group-hover:scale-104"
+                                        >
+                                            {f.kanji}
+                                        </div>
+                                        <span class="absolute left-3 top-3 text-[11px] tracking-[0.1em] uppercase text-[#5b534e]">[Flash art]</span>
+                                    </>
                                 )}
                             </div>
-                            <div class="flex justify-between items-baseline gap-3">
-                                <span class="text-lg font-bold uppercase tracking-[0.04em]">{f.name}</span>
-                                <span class="text-[15px] text-ember">{f.price}</span>
-                            </div>
-                            <span class="text-[13px] text-muted -mt-2">{f.size}</span>
+                            <span class="text-lg font-bold uppercase tracking-[0.04em]">{f.name}</span>
                         </a>
                     </li>
                 ))

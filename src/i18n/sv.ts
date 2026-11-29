@@ -64,8 +64,7 @@ const sv: Dict = {
 		eyebrow: "Utvalda arbeten",
 		title: "Läkt &amp;<br />nygjort",
 		railTitle: "Läkt & nygjort",
-		filterAria: "Filtrera arbeten efter stil",
-		all: "Alla",
+		more: "Visa fler",
 		piece: "verk",
 		pieces: "verk",
 		fresh: "Nygjord",
@@ -121,7 +120,6 @@ const sv: Dict = {
 	flash: {
 		title: "Redo<br />för nålen",
 		intro: "Färdigritade motiv som bara tatueras en gång. Boka ett och det är ditt – sedan pensioneras det.",
-		claimed: "Bokad",
 		items: [
 			"Maneki-tanuki",
 			"Koi",

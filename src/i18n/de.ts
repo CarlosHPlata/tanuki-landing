@@ -64,8 +64,7 @@ const de: Dict = {
 		eyebrow: "Ausgewählte Arbeiten",
 		title: "Verheilt &amp;<br />frisch",
 		railTitle: "Verheilt & frisch",
-		filterAria: "Arbeiten nach Stil filtern",
-		all: "Alle",
+		more: "Mehr ansehen",
 		piece: "Arbeit",
 		pieces: "Arbeiten",
 		fresh: "Frisch",
@@ -121,7 +120,6 @@ const de: Dict = {
 	flash: {
 		title: "Bereit<br />zum Stechen",
 		intro: "Fertig gezeichnete Motive, die nur ein einziges Mal gestochen werden. Sichere dir eins und es gehört dir – danach wird es aus dem Programm genommen.",
-		claimed: "Vergeben",
 		items: [
 			"Maneki-Tanuki",
 			"Koi",
