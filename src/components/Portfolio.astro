@@ -19,7 +19,7 @@ const count = (n: number) => `${n} ${n === 1 ? t.works.piece : t.works.pieces}`;
 // `photo` is a single picture whose state isn't stated, so it gets no fresh/healed tag.
 // A photo without `src` renders as a hatched placeholder; a photo with `src` must have `alt` or the build fails.
 // Cards crop to 2:3 (`focus` moves the crop, e.g. "50% 20%") and load `thumb`; the large view shows `src` whole.
-type Photo = { src?: string; thumb?: string; alt?: string; focus?: string };
+type Photo = { src?: string; thumb?: string; thumbSet?: string; alt?: string; focus?: string };
 type Work = { label: string; style: string; placement?: string; artist?: string; fresh?: Photo; healed?: Photo; photo?: Photo };
 
 // Photos live in src/assets/gallery; a work names its file without the extension.
@@ -28,9 +28,12 @@ const ARTIST = "Nahuel Caviglia";
 const shot = async (file: string, alt: string, focus?: string): Promise<Photo> => {
     const image = gallery[`/src/assets/gallery/${file}.webp`]?.default;
     if (!image) throw new Error(`Portfolio: no photo "${file}.webp" in src/assets/gallery`);
-    const thumb = await getImage({ src: image, width: 640, format: "webp" });
+    // Cards are ~46vw on phones and at most ~430px in the desktop reel; the browser picks from these
+    const thumb = await getImage({ src: image, widths: [320, 480, 640, 860].filter((w) => w < image.width), format: "webp" });
     // The originals are already web-sized webp; re-encoding them only adds bytes
-    return { src: image.src, thumb: thumb.src, alt, focus };
+    // The 640px file doubles as the plain src for the rare browser that ignores srcset
+    const fallback = await getImage({ src: image, width: Math.min(640, image.width), format: "webp" });
+    return { src: image.src, thumb: fallback.src, thumbSet: thumb.srcSet.attribute, alt, focus };
 };
 const pieces: { label: string; style: string; file: string; alt: string; focus?: string }[] = [
     { label: "Rengoku", style: "anime", file: "IMG_4968", alt: "Colour forearm tattoo of Rengoku from Demon Slayer, flaming hair and sword, beside the stencil drawings" },
@@ -163,10 +166,12 @@ const scatter = (i: number) =>
                                             {cover && (
                                                 <img
                                                     src={cover.thumb ?? cover.src}
+                                                    srcset={cover.thumbSet}
+                                                    sizes="(min-width: 768px) min(30vw, 33vh, 430px), 46vw"
                                                     alt={cover.alt}
                                                     loading="lazy"
                                                     decoding="async"
-                                                    class="absolute inset-0 w-full h-full object-cover"
+                                                    class="work-photo absolute inset-0 w-full h-full object-cover"
                                                     style={cover.focus ? `object-position:${cover.focus}` : undefined}
                                                 />
                                             )}
@@ -355,6 +360,21 @@ const scatter = (i: number) =>
         justify-content: center;
         gap: 12px;
         margin-top: clamp(32px, 5vw, 56px);
+    }
+
+    /* A print shows its hatched stand-in until its photo has loaded and decoded, then the photo fades in.
+       Only with JS: without it nothing would ever reveal the photo. */
+    html.js .work-photo {
+        opacity: 0;
+        transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    html.js .work-photo.is-ready {
+        opacity: 1;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        html.js .work-photo {
+            transition: none;
+        }
     }
 
     /* "See more" speaks like the style links ("See anime work →"): accent text, no fill, so the
@@ -786,6 +806,15 @@ const scatter = (i: number) =>
         if (rect.left >= edge && rect.right <= window.innerWidth - edge) return;
         const offset = rect.left - strip.getBoundingClientRect().left - edge;
         window.scrollTo({ top: reel.start + gsap.utils.clamp(0, travel(), offset), behavior: "instant" });
+    });
+
+    // Photos fade in over their stand-in once loaded. decode() finishes the decoding off the main thread
+    // first, so a photo arriving mid-scroll doesn't stall the scroll while the browser unpacks it (iOS Safari).
+    section.querySelectorAll<HTMLImageElement>(".work-photo").forEach((img) => {
+        const reveal = () => img.decode().catch(() => {}).then(() => img.classList.add("is-ready"));
+        if (img.complete && img.naturalWidth) reveal();
+        else img.addEventListener("load", reveal, { once: true });
+        // A photo that fails to load stays hidden, leaving the stand-in rather than a broken image
     });
 
     // "See more": the rest of the prints join the wall (or the end of the reel) and load only now
