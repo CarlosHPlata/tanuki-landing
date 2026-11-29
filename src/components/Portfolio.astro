@@ -783,9 +783,11 @@ const scatter = (i: number) =>
         };
     });
 
-    // Everywhere else with motion allowed: the wall of prints is dealt out as it scrolls into view
+    // Phones get no GSAP motion on the prints: they sit still and their photos just fade in (CSS), which
+    // keeps the scroll smooth. Short wider screens still have the wall dealt out as it scrolls into view.
+    const phone = window.matchMedia("(max-width: 767px)");
     mm.add(
-        "(prefers-reduced-motion: no-preference) and ((max-width: 767px) or (max-height: 739px))",
+        "(prefers-reduced-motion: no-preference) and (min-width: 768px) and (max-height: 739px)",
         () => {
             ScrollTrigger.batch(works.filter((w) => !w.hidden), {
                 start: "top 90%",
@@ -827,7 +829,7 @@ const scatter = (i: number) =>
         ScrollTrigger.refresh();
         // Focus would be lost with the button: carry on from the first new piece
         rest[0]?.querySelector<HTMLElement>(".work-face")?.focus({ preventScroll: true });
-        if (reduceMotion.matches) return;
+        if (reduceMotion.matches || phone.matches) return;
         gsap.fromTo(
             rest,
             reel ? { autoAlpha: 0, x: 48 } : { autoAlpha: 0, y: 40 },
