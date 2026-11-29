@@ -3,6 +3,10 @@
 {
   "name": "tanuki-landing",
   "compatibility_date": "2026-11-01",
+  "routes": [
+    { "pattern": "tanukitattoostudio.com", "custom_domain": true },
+    { "pattern": "www.tanukitattoostudio.com", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./dist"
   }
