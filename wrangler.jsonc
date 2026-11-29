@@ -1,0 +1,9 @@
+// Cloudflare Workers config: the site is fully static, so the Worker only
+// serves the files Astro builds into dist/.
+{
+  "name": "tanuki-landing",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
