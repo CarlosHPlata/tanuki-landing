@@ -1,6 +1,10 @@
 import type { Dict } from "./es";
 
 const en: Dict = {
+	seo: {
+		title: "Tanuki Tattoo Studio · Tattoos in La Nucía, Alicante",
+		description: "Tattoo studio in La Nucía, Alicante, by Nahuel Caviglia: anime, Japanese neo-traditional and colour work. Original designs and flash. Book on Instagram."
+	},
 	place: {
 		town: "La Nucía",
 		province: "Alicante",
@@ -50,7 +54,11 @@ const en: Dict = {
 		saturdayHours: "10:00–13:00",
 		note: "Times may vary, so check the map first.",
 		appointment: "Tattoo sessions booked by agenda, any day",
-		directions: "Get directions"
+		directions: "Get directions",
+		mapTitle: "Map: Tanuki Tattoo Studio in La Nucía",
+		mapLoad: "Load map",
+		mapNotice: "The map is served by Google, which will receive your IP address and may set cookies.",
+		mapPolicy: "More info"
 	},
 	works: {
 		eyebrow: "Selected works",
@@ -128,7 +136,8 @@ const en: Dict = {
 	outro: {
 		headline: "Your next piece<br />starts here",
 		nowBooking: "Now booking",
-		social: "Social"
+		social: "Social",
+		legal: "Legal & privacy"
 	}
 };
 

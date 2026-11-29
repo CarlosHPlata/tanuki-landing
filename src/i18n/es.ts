@@ -1,6 +1,10 @@
 // Spanish is the default language and the shape every other dictionary must match.
 // `title` fields are rendered as HTML; everything else is plain text.
 const es = {
+	seo: {
+		title: "Tanuki Tattoo Studio · Tatuajes en La Nucía, Alicante",
+		description: "Estudio de tatuajes en La Nucía (Alicante) de Nahuel Caviglia: anime, neo tradicional japonés y color. Diseños originales y flash. Reserva por Instagram."
+	},
 	place: {
 		town: "La Nucía",
 		province: "Alicante",
@@ -50,7 +54,11 @@ const es = {
 		saturdayHours: "10:00–13:00",
 		note: "Los horarios pueden variar, consulta el mapa antes de venir.",
 		appointment: "Sesiones según agenda, cualquier día",
-		directions: "Cómo llegar"
+		directions: "Cómo llegar",
+		mapTitle: "Mapa: Tanuki Tattoo Studio en La Nucía",
+		mapLoad: "Cargar mapa",
+		mapNotice: "El mapa lo sirve Google, que recibirá tu IP y puede usar cookies.",
+		mapPolicy: "Más información"
 	},
 	works: {
 		eyebrow: "Trabajos seleccionados",
@@ -128,7 +136,8 @@ const es = {
 	outro: {
 		headline: "Tu próxima pieza<br />empieza aquí",
 		nowBooking: "Agenda abierta",
-		social: "Redes sociales"
+		social: "Redes sociales",
+		legal: "Aviso legal y privacidad"
 	}
 };
 

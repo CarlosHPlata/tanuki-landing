@@ -40,7 +40,7 @@ const { locale, t } = useI18n(Astro);
 				<li>
 					<a
 						href={localePath(code)}
-						hreflang={locales[code].lang}
+						hreflang={locales[code].hreflang}
 						lang={locales[code].lang}
 						aria-current={code === locale ? "page" : undefined}
 						class="flex items-baseline justify-between gap-6 min-h-11 px-3 py-2.5 rounded-sm text-base text-paper hover:bg-panel hover:text-accent transition-colors aria-[current]:text-accent"

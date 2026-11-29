@@ -1,8 +1,61 @@
 ---
 import KeepScrolling from "@/assets/keep-scrolling.svg";
-import { useI18n } from "@/i18n";
+import { defaultLocale, localeCodes, localePath, locales, useI18n, type Locale } from "@/i18n";
+import { GEO, INSTAGRAM_URL, MAPS_URL, PHONE, SITE_URL } from "@/lib/site";
 
-const { lang, t } = useI18n(Astro);
+interface Props {
+	title?: string;
+	description?: string;
+	/** Path after the language segment, e.g. "legal/"; empty for the home page */
+	path?: string;
+	/** Languages this page exists in, for the hreflang links */
+	alternates?: Locale[];
+	/** Include the studio's structured data (home page only) */
+	studio?: boolean;
+}
+
+const { locale, lang, t } = useI18n(Astro);
+const {
+	title = t.seo.title,
+	description = t.seo.description,
+	path = "",
+	alternates = localeCodes,
+	studio: withStudio = true,
+} = Astro.props;
+const site = Astro.site?.href.replace(/\/$/, "") ?? SITE_URL;
+const urlFor = (code: Locale) => site + localePath(code) + path;
+const canonical = urlFor(locale);
+const ogImage = site + "/og.jpg";
+
+// Local business details for search engines: address, hours, map position, contact and profile.
+const studio = {
+	"@context": "https://schema.org",
+	"@type": "TattooParlor",
+	"@id": site + "/#studio",
+	name: "Tanuki Tattoo Studio",
+	description: t.seo.description,
+	url: canonical,
+	image: ogImage,
+	logo: site + "/apple-touch-icon.png",
+	telephone: PHONE,
+	address: {
+		"@type": "PostalAddress",
+		streetAddress: "Carrer Alacant, 2B",
+		postalCode: "03530",
+		addressLocality: "La Nucía",
+		addressRegion: "Alicante",
+		addressCountry: "ES",
+	},
+	geo: { "@type": "GeoCoordinates", ...GEO },
+	hasMap: MAPS_URL,
+	openingHoursSpecification: [
+		{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "10:00", closes: "13:00" },
+		{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "17:00", closes: "20:00" },
+		{ "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "10:00", closes: "13:00" },
+	],
+	founder: { "@type": "Person", name: "Nahuel Caviglia" },
+	sameAs: [INSTAGRAM_URL],
+};
 ---
 
 <!doctype html>
@@ -10,13 +63,31 @@ const { lang, t } = useI18n(Astro);
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical} />
+		{alternates.map((code) => <link rel="alternate" hreflang={locales[code].hreflang} href={urlFor(code)} />)}
+		{alternates.includes(defaultLocale) && <link rel="alternate" hreflang="x-default" href={urlFor(defaultLocale)} />}
+
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Tanuki Tattoo Studio" />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="Tanuki Tattoo Studio, La Nucía" />
+		<meta property="og:locale" content={locales[locale].og} />
+		{alternates.filter((code) => code !== locale).map((code) => <meta property="og:locale:alternate" content={locales[code].og} />)}
+		<meta name="twitter:card" content="summary_large_image" />
+
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700;900&display=swap&text=%E7%8B%B8%E5%88%BA%E9%9D%92%E6%B0%B8%E9%81%A0%E7%A7%81%E3%81%9F%E3%81%A1%E6%B5%81%E6%B4%BE%E5%A2%A8%E5%85%89%E4%BD%9C%E5%93%81%E6%B5%81%E3%82%8C%E5%9C%B0%E5%9B%B3%E4%BA%88%E7%B4%84%E9%AF%89%E8%88%AC%E7%89%A1%E6%B3%A2%E8%9B%87%E9%B6%B4%E9%AC%BC%E6%BC%AB%E4%BB%96" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<meta name="theme-color" content="#0b0a0c" />
+		{withStudio && <script type="application/ld+json" set:html={JSON.stringify(studio)} />}
 		<script is:inline>document.documentElement.classList.add("js");</script>
 		<meta name="generator" content={Astro.generator} />
-		<title>Tanuki Studio - {t.place.town}</title>
 	</head>
 	<body>
 		<a
@@ -172,6 +243,15 @@ const { lang, t } = useI18n(Astro);
 	}
 	}
 
+	/* Noto Serif JP, cut down to the kanji and kana this site uses; served from here so visitors never reach Google */
+	@font-face {
+		font-family: "Noto Serif JP";
+		src: url("/fonts/noto-serif-jp-subset.woff2") format("woff2");
+		font-weight: 700 900;
+		font-style: normal;
+		font-display: swap;
+	}
+
 	@font-face {
 		font-family: shuriken;
 		src: url("/fonts/shuriken.woff2") format("woff2");
@@ -206,7 +286,7 @@ const { lang, t } = useI18n(Astro);
 
 	@font-face {
 		font-family: GTANarrow;
-		src: url("/fonts/GTA.woff") format("woff");
+		src: url("/fonts/gta-narrow.woff") format("woff");
 		font-weight: normal;
 		font-style: normal;
 		font-display: swap;

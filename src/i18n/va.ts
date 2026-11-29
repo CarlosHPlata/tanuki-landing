@@ -1,6 +1,10 @@
 import type { Dict } from "./es";
 
 const va: Dict = {
+	seo: {
+		title: "Tanuki Tattoo Studio · Tatuatges a la Nucia, Alacant",
+		description: "Estudi de tatuatges a la Nucia (Alacant) de Nahuel Caviglia: anime, neotradicional japonés i color. Dissenys originals i flash. Reserva per Instagram."
+	},
 	place: {
 		town: "La Nucia",
 		province: "Alacant",
@@ -50,7 +54,11 @@ const va: Dict = {
 		saturdayHours: "10:00–13:00",
 		note: "Els horaris poden variar, consulta el mapa abans de vindre.",
 		appointment: "Sessions segons agenda, qualsevol dia",
-		directions: "Com arribar"
+		directions: "Com arribar",
+		mapTitle: "Mapa: Tanuki Tattoo Studio a la Nucia",
+		mapLoad: "Carregar mapa",
+		mapNotice: "El mapa el servix Google, que rebrà la teua IP i pot usar galetes.",
+		mapPolicy: "Més informació"
 	},
 	works: {
 		eyebrow: "Treballs seleccionats",
@@ -128,7 +136,8 @@ const va: Dict = {
 	outro: {
 		headline: "La teua pròxima peça<br />comença ací",
 		nowBooking: "Agenda oberta",
-		social: "Xarxes socials"
+		social: "Xarxes socials",
+		legal: "Avís legal i privacitat"
 	}
 };
 

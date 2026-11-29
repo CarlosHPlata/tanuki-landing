@@ -1,4 +1,5 @@
 ---
+import { INSTAGRAM_URL } from "@/lib/site";
 import Layout from "@/layouts/Layout.astro";
 import HeroKeyBackground from "@/assets/hero-key-background.webp";
 import HeroKeyBackgroundMobile from "@/assets/hero-key-background-mobile.webp";
@@ -38,14 +39,13 @@ const { locale, t } = useI18n(Astro);
 		</a>
 		<div class="flex items-center gap-1 sm:gap-4 pointer-events-auto">
 			<a
-				href="https://instagram.com"
+				href={INSTAGRAM_URL}
 				target="_blank"
 				rel="noopener"
 				class="btn-paper min-h-11 gap-2 px-3 min-[360px]:pl-4 min-[360px]:pr-[22px] text-sm tracking-[0.14em]"
 				><InstagramIcon class="size-5" /><span class="max-[359px]:sr-only">{t.book.short}</span
 				><span class="sr-only"> (Instagram)</span></a
 			>
-			<!-- TODO: point at the studio's map location -->
 			<a
 				href="#where-are-we"
 				class="flex items-center justify-center size-11 hover:text-accent transition-colors"
@@ -117,10 +117,14 @@ const { locale, t } = useI18n(Astro);
 					<source
 						media="(min-width: 768px)"
 						srcset={HeroKeyBackground.src}
+						width={HeroKeyBackground.width}
+						height={HeroKeyBackground.height}
 					/>
 					<img
 						id="hero-key-background"
 						src={HeroKeyBackgroundMobile.src}
+						width={HeroKeyBackgroundMobile.width}
+						height={HeroKeyBackgroundMobile.height}
 						alt=""
 						class="w-full h-full object-cover"
 					/>

@@ -1,0 +1,74 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Logo from "@/assets/tanuki_logo.svg";
+import { defaultLocale, localePath, useI18n } from "@/i18n";
+import { legal, legalLocales, type LegalLocale } from "@/i18n/legal";
+
+export function getStaticPaths() {
+	return legalLocales.map((code) => ({ params: { lang: code === defaultLocale ? undefined : code } }));
+}
+
+const { locale } = useI18n(Astro);
+const c = legal[locale as LegalLocale];
+const other: LegalLocale = locale === "es" ? "en" : "es";
+---
+
+<Layout title={`${c.title} · Tanuki Tattoo Studio`} description={c.description} path="legal/" alternates={[...legalLocales]} studio={false}>
+	<header class="flex justify-between items-center gap-6 p-[clamp(20px,4.4vw,64px)] text-paper">
+		<a href={localePath(locale)} class="flex items-center gap-3 min-h-11 text-sm font-bold uppercase tracking-[0.16em] hover:text-accent transition-colors">
+			<Logo class="size-6" aria-hidden="true" />{c.back}
+		</a>
+		<a href={localePath(other) + "legal/"} lang={other} hreflang={other} class="min-h-11 flex items-center text-sm uppercase tracking-[0.16em] text-muted hover:text-accent transition-colors">{c.otherLang}</a>
+	</header>
+
+	<main id="main" tabindex="-1" class="max-w-3xl mx-auto px-[clamp(20px,5vw,64px)] pb-32">
+		<h1 class="section-title text-[clamp(40px,5vw,72px)]!">{c.title}</h1>
+		<p class="mt-6 text-sm text-muted">{c.updated}</p>
+		<nav aria-label={c.contents} class="mt-10 pt-6 border-t border-line">
+			<ul class="m-0 p-0 list-none flex flex-wrap gap-x-8 gap-y-2">
+				{c.sections.map((s) => <li><a href={`#${s.id}`} class="text-accent hover:text-paper transition-colors">{s.heading}</a></li>)}
+			</ul>
+		</nav>
+		{
+			c.sections.map((s) => (
+				<section id={s.id} aria-labelledby={`${s.id}-title`} class="legal mt-16 scroll-mt-8">
+					<h2 id={`${s.id}-title`} class="m-0 text-3xl font-bold uppercase tracking-tight">{s.heading}</h2>
+					<div set:html={s.html} />
+				</section>
+			))
+		}
+	</main>
+</Layout>
+
+<style>
+	.legal :global(p),
+	.legal :global(li) {
+		color: rgb(243 236 225 / 0.82);
+		line-height: 1.65;
+		max-width: 68ch;
+	}
+	.legal :global(h3) {
+		margin: 2rem 0 0.5rem;
+		font-size: 1.05rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--color-paper);
+	}
+	.legal :global(ul) {
+		padding-left: 1.2rem;
+		display: grid;
+		gap: 0.6rem;
+	}
+	.legal :global(strong) {
+		color: var(--color-paper);
+	}
+	.legal :global(a) {
+		color: var(--color-accent);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+	.legal :global(a:hover) {
+		color: var(--color-paper);
+	}
+</style>

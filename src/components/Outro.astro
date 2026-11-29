@@ -1,9 +1,11 @@
 ---
+import { INSTAGRAM_URL } from "@/lib/site";
 import Garden from "@/components/Garden.astro";
 import InstagramIcon from "@/components/InstagramIcon.astro";
 import { useI18n } from "@/i18n";
+import { legalPath } from "@/i18n/legal";
 
-const { t } = useI18n(Astro);
+const { locale, t } = useI18n(Astro);
 ---
 
 <section
@@ -29,14 +31,15 @@ const { t } = useI18n(Astro);
         <p id="outro-date" class="sunset-text m-0 font-bold text-[clamp(56px,9vw,140px)] leading-[0.9] tracking-[-0.02em] uppercase">
             <span set:html={t.outro.headline} />
         </p>
-        <a href="https://instagram.com" target="_blank" rel="noopener" class="btn-paper min-h-14 gap-3 px-10 text-[15px] tracking-[0.16em]"><InstagramIcon class="size-6" />{t.book.instagram}</a>
+        <a href={INSTAGRAM_URL} target="_blank" rel="noopener" class="btn-paper min-h-14 gap-3 px-10 text-[15px] tracking-[0.16em]"><InstagramIcon class="size-6" />{t.book.instagram}</a>
     </div>
     <footer
         class="relative max-w-7xl mx-auto mt-[clamp(96px,10vw,160px)] pt-8 border-t border-line flex flex-wrap gap-5 justify-between items-center text-sm text-muted"
     >
         <span>© Tanuki Studio · {t.place.town}</span>
+        <a href={legalPath(locale)} class="hover:text-accent transition-colors">{t.outro.legal}</a>
         <nav aria-label={t.outro.social} class="flex gap-6">
-            <a href="https://instagram.com" target="_blank" rel="noopener" class="hover:text-accent transition-colors">Instagram</a>
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener" class="hover:text-accent transition-colors">Instagram</a>
         </nav>
     </footer>
 </section>

@@ -1,4 +1,5 @@
 ---
+import { INSTAGRAM_URL } from "@/lib/site";
 import Garden from "@/components/Garden.astro";
 import InstagramIcon from "@/components/InstagramIcon.astro";
 import { useI18n } from "@/i18n";
@@ -144,7 +145,7 @@ const scatter = (i: number) =>
                     </div>
                     <div class="works-end">
                         <a
-                            href="https://instagram.com"
+                            href={INSTAGRAM_URL}
                             target="_blank"
                             rel="noopener"
                             class="btn-paper min-h-12 gap-2.5 px-7 text-sm tracking-[0.16em] whitespace-nowrap"

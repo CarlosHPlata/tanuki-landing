@@ -1,4 +1,5 @@
 ---
+import { INSTAGRAM_URL } from "@/lib/site";
 import Garden from "@/components/Garden.astro";
 import InstagramIcon from "@/components/InstagramIcon.astro";
 import { useI18n } from "@/i18n";
@@ -59,7 +60,7 @@ const { t } = useI18n(Astro);
 				</div>
 			</dl>
 			<a
-				href="https://instagram.com"
+				href={INSTAGRAM_URL}
 				target="_blank"
 				rel="noopener"
 				aria-label={t.book.nowInstagram}

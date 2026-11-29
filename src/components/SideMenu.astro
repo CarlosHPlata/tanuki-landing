@@ -1,4 +1,5 @@
 ---
+import { INSTAGRAM_URL } from "@/lib/site";
 import HeroKeyBackground from "@/assets/hero-key-background.webp";
 import InstagramIcon from "@/components/InstagramIcon.astro";
 import { useI18n } from "@/i18n";
@@ -72,11 +73,11 @@ const links = [
         </ul>
 
         <div class="menu-item flex flex-col gap-7" style="--i: 6">
-            <a href="https://instagram.com" target="_blank" rel="noopener" class="menu-link btn-paper min-h-[60px] gap-3 text-[15px] tracking-[0.16em]"><InstagramIcon class="size-6" />{t.book.instagram}</a>
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener" class="menu-link btn-paper min-h-[60px] gap-3 text-[15px] tracking-[0.16em]"><InstagramIcon class="size-6" />{t.book.instagram}</a>
             <div class="flex justify-between flex-wrap gap-4 text-sm text-muted">
                 <span>{t.place.town} · {t.place.province}</span>
                 <span class="flex gap-5">
-                    <a href="https://instagram.com" target="_blank" rel="noopener" class="hover:text-accent transition-colors">Instagram</a>
+                    <a href={INSTAGRAM_URL} target="_blank" rel="noopener" class="hover:text-accent transition-colors">Instagram</a>
                 </span>
             </div>
         </div>

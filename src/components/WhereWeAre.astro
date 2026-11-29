@@ -1,8 +1,14 @@
 ---
 import Garden from "@/components/Garden.astro";
 import { useI18n } from "@/i18n";
+import { MAPS_URL, PHONE, PHONE_HREF } from "@/lib/site";
+import { legalPath } from "@/i18n/legal";
 
-const { t } = useI18n(Astro);
+const { locale, t } = useI18n(Astro);
+
+// Google's keyless embed, searched by name and address so it shows the studio's own pin
+const mapQuery = encodeURIComponent("Tanuki Tattoo Studio, Carrer Alacant 2B, 03530 La Nucía, Alicante");
+const mapSrc = `https://maps.google.com/maps?q=${mapQuery}&z=16&hl=${locale === "va" ? "ca" : locale}&output=embed`;
 ---
 
 <section id="where-are-we" class="overflow-hidden isolate relative bg-ink border-t border-line px-[clamp(20px,5vw,64px)] py-[clamp(80px,9vw,144px)]">
@@ -18,10 +24,10 @@ const { t } = useI18n(Astro);
             <div class="grid grid-cols-2 gap-6 pt-6 border-t border-line">
                 <address class="not-italic flex flex-col gap-2 text-base leading-normal text-muted">
                     <span class="text-[13px] tracking-[0.16em] uppercase text-paper">{t.where.studio}</span>
-                    <span>Carrer de les Ones</span>
                     <span>{t.place.street}</span>
                     <span>{t.place.town}, {t.place.province}</span>
                     <span>{t.place.country}</span>
+                    <a href={PHONE_HREF} class="hover:text-accent transition-colors">{PHONE}</a>
                 </address>
                 <div class="flex flex-col gap-2 text-base leading-normal text-muted">
                     <span class="text-[13px] tracking-[0.16em] uppercase text-paper">{t.where.hours}</span>
@@ -32,7 +38,7 @@ const { t } = useI18n(Astro);
                 </div>
             </div>
             <a
-                href="https://maps.app.goo.gl/wGctaT69Mh7QSnSFA"
+                href={MAPS_URL}
                 target="_blank"
                 rel="noopener"
                 class="text-sm font-bold uppercase tracking-[0.16em] text-accent hover:text-paper transition-colors"
@@ -41,21 +47,63 @@ const { t } = useI18n(Astro);
             </a>
         </div>
 
-        <div class="ph relative flex-[1.4_1_460px] min-w-0 min-h-[420px] rounded overflow-hidden border border-line">
+        <!-- Google is only contacted once the visitor asks for the map: no cookies or IP sent before that -->
+        <div
+            id="map-frame"
+            data-src={mapSrc}
+            data-title={t.where.mapTitle}
+            class="ph relative flex-[1.4_1_460px] min-w-0 min-h-[420px] rounded overflow-hidden border border-line"
+        >
             <div
                 aria-hidden="true"
                 class="absolute inset-0 bg-[linear-gradient(rgb(243_236_225/0.07)_1px,transparent_1px),linear-gradient(90deg,rgb(243_236_225/0.07)_1px,transparent_1px)] bg-size-[56px_56px]"
             >
             </div>
-            <span class="absolute left-5 bottom-4 text-xs tracking-[0.1em] uppercase text-muted">[Map — dark style, grayscale]</span>
-            <div class="absolute inset-0 flex items-center justify-center">
+            <div id="map-consent" class="absolute inset-0 flex flex-col items-center justify-center gap-6 p-8 text-center">
                 <div class="bg-accent p-3.5 rounded-full text-ink flex shadow-[0_0_0_10px_rgb(255_45_135/0.18),0_0_48px_rgb(255_45_135/0.6)]">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-6" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"></path>
                         <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"></path>
                     </svg>
                 </div>
+                <button id="map-load" type="button" class="btn-paper min-h-11 px-6 text-sm tracking-[0.14em] cursor-pointer">{t.where.mapLoad}</button>
+                <p class="m-0 max-w-sm text-sm leading-normal text-muted">
+                    {t.where.mapNotice}
+                    <a href={legalPath(locale) + "#cookies"} class="underline underline-offset-2 hover:text-accent transition-colors">{t.where.mapPolicy}</a>
+                </p>
             </div>
         </div>
     </div>
 </section>
+
+<style>
+    /* Without JS the button can't load anything; the directions link still works */
+    :global(html:not(.js)) #map-load {
+        display: none;
+    }
+    /* Dark, grayscale map to sit with the page; full colour back on hover so it stays readable */
+    #map-frame :global(iframe) {
+        filter: grayscale(1) invert(0.9) contrast(0.9);
+        transition: filter 0.4s;
+    }
+    #map-frame :global(iframe:hover),
+    #map-frame :global(iframe:focus-visible) {
+        filter: none;
+    }
+</style>
+
+<script>
+    // Consent is per visit: nothing is stored, so nothing needs remembering
+    const frame = document.getElementById("map-frame");
+    document.getElementById("map-load")?.addEventListener("click", () => {
+        if (!frame?.dataset.src) return;
+        const iframe = document.createElement("iframe");
+        iframe.src = frame.dataset.src;
+        iframe.title = frame.dataset.title ?? "";
+        iframe.referrerPolicy = "no-referrer-when-downgrade";
+        iframe.className = "absolute inset-0 w-full h-full border-0";
+        document.getElementById("map-consent")?.remove();
+        frame.append(iframe);
+        iframe.focus(); // the button is gone; keep keyboard users where they were
+    });
+</script>
